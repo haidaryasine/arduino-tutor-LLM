@@ -1,0 +1,63 @@
+{
+ "components": [
+  {
+   "id": "arduino1",
+   "type": "Arduino Uno"
+  },
+  {
+   "id": "button1",
+   "type": "Button"
+  },
+  {
+   "id": "r2",
+   "type": "Resistor",
+   "properties": {
+    "ohms": 10000
+   }
+  },
+  {
+   "id": "r1",
+   "type": "Resistor",
+   "properties": {
+    "ohms": 220
+   }
+  },
+  {
+   "id": "led1",
+   "type": "LED",
+   "properties": {
+    "color": "green"
+   }
+  }
+ ],
+ "connections": [
+  [
+   "arduino1.5v",
+   "button1.pin1"
+  ],
+  [
+   "button1.pin2",
+   "arduino1.pin2"
+  ],
+  [
+   "arduino1.pin2",
+   "r2.pin1"
+  ],
+  [
+   "r2.pin2",
+   "arduino1.gnd"
+  ],
+  [
+   "arduino1.pin8",
+   "r1.pin1"
+  ],
+  [
+   "r1.pin2",
+   "led1.anode"
+  ],
+  [
+   "led1.cathode",
+   "arduino1.gnd"
+  ]
+ ]
+}

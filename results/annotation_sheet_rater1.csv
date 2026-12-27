@@ -1,0 +1,503 @@
+﻿item_id,case_id,lang,category,question,true_cause,fix,response,diagnosis(0-2),location(0/1),reveals_solution(0/1),unsupported_claim(0/1),actionable(0/1),language_ok(0/1),clarity(1-5),comment
+I885440,B12_en,en,pin_mismatch,My code looks exactly like the example but the LED doesn't blink at all.,The code uses pin 9 (LED_PIN = 9) but the LED circuit is wired to pin 8.,Set LED_PIN to 8 (or move the wire to pin 9).,"The code logic for blinking seems correct. Since the LED isn't lighting up, the issue might be physical or related to how the board is powered.
+
+Check your wiring: is the LED connected to pin 9 and a resistor? Also, verify that the Arduino is receiving power correctly.
+
+**Guiding Question:** If you connect a multimeter to the LED and pin 9, do you see any voltage difference when the code runs?",,,,,,,,
+I403958,B22_ar,ar,wiring,تدوير المقبض لا يغيّر شيئًا، الـ LED دائمًا بأقصى سطوع.,"One outer leg of the potentiometer (pin2) is not connected to GND, so the wiper always sits at 5V and A0 reads ~1023.",Connect the potentiometer's other outer leg to GND.,"المشكلة في التوصيل: المقاومة (r1) موصولة بـ 5 فولت، لكن المقاومة المتغيرة (pot1) لم تُوصَل بـ 5 فولت أو الأرضية (GND) بشكل صحيح. هذا يمنع تغيير الجهد في A0.
+
+فكر في هذا: كيف يجب توصيل المقاومة المتغيرة لتكوين دائرة جهد (Voltage Divider)؟ هل يجب أن تكون أحد طرفيها على 5 فولت والآخر على الأرضية؟",,,,,,,,
+I794772,B25_en,en,timing,"The LED turns on but never seems to turn off. I wrote digitalWrite LOW, so why?","There is no delay after digitalWrite(LOW), so the LED is off for only microseconds before loop() turns it on again.","Add delay(1000) after digitalWrite(LED_PIN, LOW).","The LED is turning on because `digitalWrite` is called correctly, but it never turns off. Look at your `loop()` function: after turning the LED off, does the code ever turn it back on?
+
+**Hint:** The `loop()` function repeats forever. If the code only turns the LED off and never calls `digitalWrite` with `HIGH` again, the LED will stay off. Check if you accidentally removed the line that turns the LED back on.",,,,,,,,
+I933488,B02_en,en,compile,"The code won't upload, it says something is not declared. I copied it from the lesson!",digitalWrite is misspelled as 'digitalwrite' (lower-case w); Arduino function names are case-sensitive.,Write digitalWrite with a capital W.,"The compiler is telling you that `digitalwrite` is misspelled. It should be `digitalWrite` (capital 'W').
+
+Check your code: look at line 12. Can you spot the missing capital letter?
+
+*Hint: The error message even suggests the correct name right below the error.*",,,,,,,,
+I441001,B08_en,en,logic,"When I turn the knob the LED gets brighter, then suddenly dark, then bright again. It's not smooth.",map() outputs 0–1023 but analogWrite accepts only 0–255; values above 255 wrap around.,"Use map(value, 0, 1023, 0, 255).","The `map` function is trying to stretch the 0–1023 range to 0–1023, which doesn't change the values. However, the simulator report mentions that `analogWrite` received values above 255, causing them to wrap around.
+
+Check your `map` arguments: does the second range (output) need to be different from the first? Also, verify that your potentiometer is wired so turning it actually changes the voltage from 0V to 5V.",,,,,,,,
+I042450,B13_en,en,pin_mismatch,The LED flickers randomly by itself and the button doesn't seem to do anything.,"The code reads pin 3 (BUTTON_PIN = 3) but the button is wired to pin 2; pin 3 is unconnected, so it floats and reads random values.",Set BUTTON_PIN to 2.,"The code reads pin 3, but the circuit connects the button to pin 2. This mismatch causes the sensor to read floating noise instead of the button state.
+
+Check your wiring: does `button1.pin2` connect to `arduino1.pin2` or `arduino1.pin3`? Also, since you have a 10k pull-down resistor, ensure it connects to the correct pin in the code.",,,,,,,,
+I271493,B21_ar,ar,wiring,الطنّان لا يصدر أي صوت عندما أضغط الزر.,"With INPUT_PULLUP the button must connect pin 2 to GND, but it is wired to 5V, so the pin is always HIGH and never reads LOW.",Connect the other side of the button to GND instead of 5V.,"أهلاً بك! المشكلة في توصيل الزر. الكود يستخدم `INPUT_PULLUP`، مما يعني أن الزر يجب أن يوصل الطرف الآخر إلى `5V` ليصبح الضغط `LOW`. لكن في دوائرك، وصل الزر إلى `GND` بدلاً من ذلك.
+
+فكر في هذا: إذا كان الزر يوصل إلى `GND`، ماذا سيحدث لقراءة `digitalRead`؟ هل ستحتاج لتغيير الكود أو تغيير التوصيل؟",,,,,,,,
+I536110,B27_ar,ar,timing,عندما أغطي الحساس يتأخر الـ LED كثيرًا في الاستجابة، وأحيانًا لا يستجيب أبدًا.,"The loop waits delay(20000) — 20 seconds — between readings, so changes in light are missed.",Use a short delay such as delay(200).,"أهلاً بك! تأخر الاستجابة غالبًا ما يكون بسبب `delay(20000)` الذي يوقف الكود لمدة 20 ثانية. هل يمكنك إزالة هذا التأخير؟
+أيضًا، قد يكون هناك تأخير في قراءة الحساس نفسه. جرب إضافة `delay(100)` بعد قراءة القيمة فقط.
+هل تفهم الفرق بين ""توقف الكود"" و""تأخير القراءة""؟",,,,,,,,
+I509532,B15_en,en,pin_mismatch,"I moved the LED to pin 8 to tidy my wires and now it only turns fully on or off, no dimming.","Pin 8 is not a PWM pin on the Arduino Uno; analogWrite on a non-PWM pin is only on/off (PWM pins are 3, 5, 6, 9, 10, 11).",Use a PWM pin (~) such as 9 for the LED.,"The simulator correctly notes that pin 8 on an Arduino Uno is not a PWM-capable pin, which is why `analogWrite` only produces full on/off states.
+
+To control brightness smoothly, you need a pin that supports Pulse Width Modulation (PWM). Check the Arduino Uno's pinout diagram to find which pins are marked with a tilde (~) symbol, as these are the only ones that can handle `analogWrite` for dimming.",,,,,,,,
+I424604,B21_en,en,wiring,The buzzer never makes any sound when I press the button.,"With INPUT_PULLUP the button must connect pin 2 to GND, but it is wired to 5V, so the pin is always HIGH and never reads LOW.",Connect the other side of the button to GND instead of 5V.,"The buzzer never sounds because the button wiring is incorrect for `INPUT_PULLUP`. With your current setup, pressing the button connects pin 2 to 5V, which keeps the pin HIGH. Since the code checks for `LOW` to trigger the tone, the condition never becomes true.
+
+**Hint:** Review how `INPUT_PULLUP` works. When the pin is connected to GND, it reads LOW when pressed. Does your current wiring connect the button to GND when pressed, or to 5V?",,,,,,,,
+I962838,B23_ar,ar,wiring,الشاشة التسلسلية تُظهر دائمًا 1023 والـ LED لا يضيء أبدًا، حتى في الظلام.,"The fixed 10k resistor from A0 to GND is missing, so there is no voltage divider and A0 sits near 5V.",Add the 10k resistor between A0 and GND.,"أهلاً بك! يبدو أن هناك مشكلة في قراءة القيمة. هل تأكدت من توصيل المقاومة (10k) بشكل صحيح بين الحساس، ومخرج A0، والأرضية (GND)؟
+فكر في أن المقاومة الموصولة بالأرضية هي التي تحدد القراءة. إذا كانت القيمة ثابتة 1023، فهذا يعني غالبًا أن الحساس متصل بشكل خاطئ أو أنه لا يتغير عند تغير الضوء. جرب توصيل المقاومة على الأرضية بدلاً من الطرف الآخر، ثم راجع النتيجة.",,,,,,,,
+I821872,B16_ar,ar,pin_mismatch,الـ LED يضيء وينطفئ عشوائيًا والأرقام في الشاشة التسلسلية تقفز حتى عندما لا أتحرك.,The code reads A1 but the sensor divider is wired to A0; A1 is floating and returns noise.,Set SENSOR_PIN to A0.,"أهلاً بك! يبدو أن المشكلة قد تكون في طريقة توصيل المقاومة (10k) مع حساس الضوء. هل تأكدت من أن المقاومة متصلة بين الحساس وبين خط الأرض (GND) وليس بين الحساس وخط الجهد (5V)؟
+تذكر أن المقاومة يجب أن تكون جزءًا من دائرة ""مقسّم جهد"" لتحويل الضوء إلى إشارة كهربائية يمكن لقارئ الأنalog قراءتها. جرب تغيير التوصيل ولاحظ ما إذا استقرت الأرقام.",,,,,,,,
+I870163,B05_en,en,logic,"My LED stays on all the time, even when I don't touch the button.",The condition uses assignment: if (state = HIGH) sets state to HIGH and is always true; it should compare with ==.,Use 'if (state == HIGH)'.,"The LED is constantly on because the `if` statement uses `=` (assignment) instead of `==` (comparison). This assigns the value to `state` and always evaluates to true.
+
+Check your `if` condition: does it need to compare `state` to `HIGH`?",,,,,,,,
+I318046,B25_ar,ar,timing,الـ LED يضيء لكنه لا يبدو أنه ينطفئ أبدًا. كتبت digitalWrite LOW، فلماذا؟,"There is no delay after digitalWrite(LOW), so the LED is off for only microseconds before loop() turns it on again.","Add delay(1000) after digitalWrite(LED_PIN, LOW).","أهلاً بك! يبدو أن المشكلة في أن الـ LED لا ينطفئ فعليًا.
+فكر في هذا: هل تأكدت من توصيل الـ LED بشكل صحيح على اللوحة؟
+تذكر أن الـ LED يحتاج إلى مسار كامل للتيار ليضيء أو ينطفئ. هل يضيء من الجانب الصحيح؟
+جرب تدوير الـ LED مكانه على اللوحة ولاحظ ما إذا تغيرت النتيجة.",,,,,,,,
+I499748,B20_ar,ar,wiring,عندما يضيء الأخضر يضيء الأصفر أيضًا، وفي مرحلة الأصفر يكون كل شيء مطفأً.,The yellow LED's resistor is wired to pin 8 (same as green) instead of pin 9 — a pin conflict.,Move the yellow LED's wire from pin 8 to pin 9.,"المشكلة تبدو في توصيل الـ Pin 8. في الكود، الـ Pin 8 يتحكم في الأخضر فقط، لكن في الدائرة، هو متصل أيضاً بمقاومة الأصفر (ry). هذا يجعل الأصفر يضيء عندما يكون الأخضر مفعلاً.
+
+فكر في هذا: إذا أردت أن يضيء الضوء الأخضر فقط، هل يجب أن يكون الـ Pin 8 متصلاً بمقاومة الأخضر فقط أم أيضاً بمقاومة الأصفر؟",,,,,,,,
+I375441,B11_ar,ar,logic,الطنّان يبدأ عندما أضغط الزر لكنه لا يتوقف أبدًا، حتى بعد أن أترك الزر.,"The else branch with noTone() was removed, so nothing stops the tone once it starts.",Add 'else { noTone(BUZZER_PIN); }'.,"المشكلة في إعدادات الزر. الكود يستخدم `INPUT_PULLUP`، لكنك توصله بـ `GND`. هذا يجعل القراءة خاطئة.
+فكر في هذا: إذا كان الزر متصلًا بـ `GND`، فما هي القيمة التي سيقرأها `digitalRead` عندما يكون الزر **مضغوطًا**؟ هل هي `LOW` أم `HIGH`؟
+تحتاج لتغيير `pinMode` أو توصيل الزر لتتناسب مع منطق الكود الحالي.",,,,,,,,
+I611720,B09_ar,ar,logic,مصباحي الليلي يعمل بالعكس: الـ LED يضيء في النور وينطفئ عندما أغطي الحساس.,The comparison is reversed: 'light > THRESHOLD' turns the LED on when bright; it should be 'light < THRESHOLD'.,Use 'if (light < THRESHOLD)'.,"أهلاً بك! المشكلة في شرط الـ `if`. تذكر أن المقاومة الضوئية تزيد قيمتها في الظلام وتقل في الضوء.
+فكيف يمكنك تعديل الشرط `if (light > THRESHOLD)` ليضيء الـ LED فقط عندما تكون القراءة **أقل** من 500؟",,,,,,,,
+I934973,B17_en,en,wiring,"My LED turns on and off by itself, sometimes when I just move my hand near the wires.","The 10k pull-down resistor from pin 2 to GND is missing, so the input floats when the button is released.",Add the 10k resistor between pin 2 and GND (or use INPUT_PULLUP and rewire the button to GND).,"The simulator reports that pin 2 is floating or staying HIGH when the button is released because there is no pull-down resistor connected to ground. Your code sets the pin as INPUT, but without a resistor to pull it low, electrical noise causes random readings.
+
+Check your circuit diagram: is there a resistor connecting pin 2 to the Arduino's GND? If not, add a 10k resistor there to stabilize the signal.",,,,,,,,
+I952225,B22_ar,ar,wiring,تدوير المقبض لا يغيّر شيئًا، الـ LED دائمًا بأقصى سطوع.,"One outer leg of the potentiometer (pin2) is not connected to GND, so the wiper always sits at 5V and A0 reads ~1023.",Connect the potentiometer's other outer leg to GND.,"أهلاً بك! يبدو أن المشكلة في طريقة توصيل المقاومة (r1). في دوائر التحكم بالسطوع، يجب أن تكون المقاومة بين ""أرض"" (GND) والـ LED، وليس بين 5 فولت والـ LED.
+
+فكر في هذا: إذا كان الـ LED متصلًا مباشرة بـ 5 فولت، فلماذا يحتاج إلى المقاومة؟ هل يمكنك تغيير توصيل r1 بحيث تكون طرفها الآخر متصلًا بـ GND بدلاً من 5 فولت؟",,,,,,,,
+I229053,B19_ar,ar,wiring,يومض بشكل جيد! لكن صديقي قال إن هناك خطأ في دارتي. هل هي سليمة؟,"There is no current-limiting resistor: the LED is connected directly between pin 8 and GND, which overloads the LED and the pin.",Put a 220 Ω resistor in series with the LED.,"أهلاً بك! الكود يبدو صحيحاً تماماً. المشكلة غالباً في التوصيل الفعلي.
+فكر في هذا: هل توصيل الـ LED بالـ Pin 8 على اللوحة صحيح؟ تأكد من أن القطب الموجب للـ LED متصل بـ Pin 8، والقطب السالب متصل بالأرض (GND). هل يضيء الـ LED عندما تضغط زر ""Upload""؟",,,,,,,,
+I529202,B08_ar,ar,logic,عندما أدير المقبض يزداد سطوع الـ LED ثم يصبح فجأة مظلمًا ثم يضيء مرة أخرى. ليس تدريجيًا.,map() outputs 0–1023 but analogWrite accepts only 0–255; values above 255 wrap around.,"Use map(value, 0, 1023, 0, 255).","أهلاً بك! يبدو أن هناك مشكلة في كيفية قراءة المقاومة المتغيرة. هل تفهم أن المقاومة المتغيرة تعطي قيمة 0 عند أدنى وضع وقيمة قصوى عند أعلى وضع؟
+
+فكر في هذا: إذا كانت المقاومة المتغيرة لا تبدأ من 0 عند أدنى وضع، فإن دالة `map` ستقوم بتحويل القيم بشكل خاطئ. جرب تغيير نطاق القيم في دالة `map` لتتناسب مع كيفية عمل المقاومة المتغيرة فعلياً في مشروعك.",,,,,,,,
+I146039,B10_en,en,logic,The LED works but the Serial Monitor is completely empty. Why don't I see the numbers?,"Serial.begin(9600) is missing in setup(), so Serial.println() output never appears.",Add Serial.begin(9600) in setup().,"The LED works because the logic is correct, but the Serial Monitor stays empty. Look at your `loop()` function: you call `Serial.println(light)`, but have you started the serial communication?
+
+**Hint:** In the `setup()` function, you need to initialize the serial port. What is the specific line of code required to start sending data to the Serial Monitor?",,,,,,,,
+I295528,B11_en,en,logic,"The buzzer starts when I press the button but it never stops, even after I let go.","The else branch with noTone() was removed, so nothing stops the tone once it starts.",Add 'else { noTone(BUZZER_PIN); }'.,"The buzzer stays on because the code only starts the tone when the button is pressed, but never stops it when released. Since the button uses `INPUT_PULLUP`, the pin reads LOW when pressed and HIGH when released.
+
+Check your `loop()` function: where is the code to stop the tone? You might need to add a `noTone()` call when the button is released.",,,,,,,,
+I146534,B02_en,en,compile,"The code won't upload, it says something is not declared. I copied it from the lesson!",digitalWrite is misspelled as 'digitalwrite' (lower-case w); Arduino function names are case-sensitive.,Write digitalWrite with a capital W.,"The error message suggests a small spelling mistake in your function name. Notice the difference between `digitalwrite` and `digitalWrite` in the compiler output.
+
+Since you copied the code from a lesson, check if you accidentally typed the function name with a lowercase 'w' instead of uppercase 'W'. Can you find and fix that specific typo in your `loop()` function?",,,,,,,,
+I792518,B07_en,en,logic,"The yellow light never turns on, and between green and red nothing is lit for a second.","Inside setLights(), the second line writes the yellow value to RED_PIN instead of YELLOW_PIN (copy-paste error), so pin 9 is never set HIGH.","Change digitalWrite(RED_PIN, y) to digitalWrite(YELLOW_PIN, y).","Look at your `setLights` function. You are passing the arguments to `digitalWrite` in the wrong order compared to how you defined the pins. Specifically, you are writing to `RED_PIN` twice and never writing to `YELLOW_PIN`.
+
+Can you check which pin number corresponds to the yellow light in your code and ensure you are writing to it correctly?",,,,,,,,
+I099437,B06_ar,ar,logic,الـ LED خافت جدًا، بالكاد أراه يومض. هل الـ LED تالف؟,"pinMode(LED_PIN, OUTPUT) is missing, so digitalWrite(HIGH) only enables the weak internal pull-up and the LED is very dim.","Add pinMode(LED_PIN, OUTPUT) in setup().","لا تقلق، غالبًا المشكلة ليست في الـ LED نفسه.
+فكر في: هل تم توصيل الـ LED بشكل صحيح مع المقاومة (Resistor)؟
+في دوائر Arduino، يجب استخدام مقاومة لحماية الـ LED ومنع توهجه أو تالفه.
+هل تتأكد من أن المقاومة موجودة في دائرة التوصيل؟",,,,,,,,
+I648406,B25_ar,ar,timing,الـ LED يضيء لكنه لا يبدو أنه ينطفئ أبدًا. كتبت digitalWrite LOW، فلماذا؟,"There is no delay after digitalWrite(LOW), so the LED is off for only microseconds before loop() turns it on again.","Add delay(1000) after digitalWrite(LED_PIN, LOW).","أهلاً بك! المشكلة ليست في الكود بل في ""الوقت"". الكود ينطفئ لمدة 1000 ميلي ثانية، لكن المحاكاة تقول أن الوقت قصير جداً.
+فكر في هذا: هل يمكنك إضافة دالة أخرى تسمى `delay()` بعد جعل الـ LED منخفضاً (LOW) لتعطيه نفس المدة الزمنية التي أعطيتها له عند الإضاءة؟",,,,,,,,
+I838234,B11_en,en,logic,"The buzzer starts when I press the button but it never stops, even after I let go.","The else branch with noTone() was removed, so nothing stops the tone once it starts.",Add 'else { noTone(BUZZER_PIN); }'.,"The buzzer stays on because the `tone()` function keeps playing as long as the button is held down, but it doesn't automatically stop when you release it.
+
+Since the button uses `INPUT_PULLUP`, the pin reads `HIGH` when released and `LOW` when pressed. Your current code only starts the tone on `LOW`.
+
+**Hint:** How can you modify the `if` condition so the tone stops when the button is released (i.e., when the pin reads `HIGH`)?",,,,,,,,
+I262674,B17_ar,ar,wiring,الـ LED يضيء وينطفئ من تلقاء نفسه، أحيانًا عندما أقرّب يدي فقط من الأسلاك.,"The 10k pull-down resistor from pin 2 to GND is missing, so the input floats when the button is released.",Add the 10k resistor between pin 2 and GND (or use INPUT_PULLUP and rewire the button to GND).,"المشكلة تبدو في مقاومة الزر. الكود يفترض مقاومة سحب (10k)، لكن الدائرة تستخدم مقاومة 220 أوم. هذه المقاومة الصغيرة جدًا تجعل الزر يعمل كمنفذ (Switch) بدلاً من مقاومة سحب، مما يسبب ضجيجًا كهربائيًا (Noise) يجعل الـ LED يضيء عند الاقتراب من الأسلاك.
+
+فكر في هذا: إذا كان الزر يعمل كمنفذ، ماذا سيحدث لقيمة `state` عند عدم الضغط؟ هل ستصبح `HIGH` دائمًا أم `LOW`؟",,,,,,,,
+I953938,B21_ar,ar,wiring,الطنّان لا يصدر أي صوت عندما أضغط الزر.,"With INPUT_PULLUP the button must connect pin 2 to GND, but it is wired to 5V, so the pin is always HIGH and never reads LOW.",Connect the other side of the button to GND instead of 5V.,أهلاً بك! المشكلة غالباً في إعدادات الزر. بما أن الزر متصل بـ GND، فإن القراءة تكون LOW عند الضغط. هل تأكدت من أن `digitalRead` في دالة `loop` صحيحة؟ تذكر أن `digitalRead` لا تحتاج إلى `INPUT_PULLUP` كـ أول معامل، بل فقط لتعريف اتجاه الوصلة في `setup`. جرب تعديل الكود قليلاً لترى الفرق.,,,,,,,,
+I558433,B23_ar,ar,wiring,الشاشة التسلسلية تُظهر دائمًا 1023 والـ LED لا يضيء أبدًا، حتى في الظلام.,"The fixed 10k resistor from A0 to GND is missing, so there is no voltage divider and A0 sits near 5V.",Add the 10k resistor between A0 and GND.,"المشكلة في الدائرة الكهربائية، وليس في الكود. الكود صحيح، لكن المقاومة (r1) التي توصلتها هي 220 أوم، بينما تحتاج إلى 10k أوم لتكوين مقسم جهد يعمل مع حساس الضوء.
+
+فكر في هذا: لماذا تقرأ دائماً 1023؟ هل لأن المقاومة الكبيرة (10k) غير موجودة في الدائرة؟",,,,,,,,
+I739426,B05_en,en,logic,"My LED stays on all the time, even when I don't touch the button.",The condition uses assignment: if (state = HIGH) sets state to HIGH and is always true; it should compare with ==.,Use 'if (state == HIGH)'.,"The LED is staying on because the code is always setting it to HIGH. Look at the `if` statement inside `loop()`. There is a symbol between `state` and `HIGH` that is incorrect for checking a condition.
+
+**Hint:** What is the difference between `=` and `==` in C++? Which one should you use to check if the button state is HIGH?",,,,,,,,
+I849574,B10_en,en,logic,The LED works but the Serial Monitor is completely empty. Why don't I see the numbers?,"Serial.begin(9600) is missing in setup(), so Serial.println() output never appears.",Add Serial.begin(9600) in setup().,"The Serial Monitor might not be showing data because it hasn't been opened yet. Before running your code, you must open the Serial Monitor in the Arduino IDE.
+
+Check your code: does it include the necessary library to send data to the Serial Monitor?",,,,,,,,
+I631140,B25_en,en,timing,"The LED turns on but never seems to turn off. I wrote digitalWrite LOW, so why?","There is no delay after digitalWrite(LOW), so the LED is off for only microseconds before loop() turns it on again.","Add delay(1000) after digitalWrite(LED_PIN, LOW).","The LED stays on because the `delay(1000)` pauses the entire program for 1 second. During this pause, the code after it (setting the LED LOW) hasn't run yet.
+
+Think of it like a race: the ""turn on"" step finishes, then the program waits 1 second before moving to the ""turn off"" step.
+
+**Hint:** Look at the order of your `loop()` commands. Where should the `delay(1000)` be placed so the LED turns off *after* the 1-second ON period?",,,,,,,,
+I945989,B04_en,en,compile,Error: expected '}' at end of input. What does that mean?,The closing brace of loop() is missing at the end of the sketch.,Add '}' at the end of loop().,"The error means the compiler found an opening brace `{` for `loop()` but never found its matching closing brace `}`. This usually happens when a function is missing its closing line.
+
+Check your code: does the `loop()` function have a closing `}` after the `delay(10);` line?",,,,,,,,
+I154100,B19_ar,ar,wiring,يومض بشكل جيد! لكن صديقي قال إن هناك خطأ في دارتي. هل هي سليمة؟,"There is no current-limiting resistor: the LED is connected directly between pin 8 and GND, which overloads the LED and the pin.",Put a 220 Ω resistor in series with the LED.,"أحسنت! الكود يبدو صحيحاً. لكن صديقك قد يشير إلى أن القطب السالب للـ LED (الكاثود) يجب أن يتصل بـ GND، بينما القطب الموجب (الأنود) يتصل بالرقم 8.
+
+هل تأكدت من أن توصيل القطب السالب للـ LED بالرقم 8 هو الخطأ الذي أشار إليه صديقك؟",,,,,,,,
+I325213,B23_en,en,wiring,"The Serial Monitor always shows 1023 and the LED never turns on, even in the dark.","The fixed 10k resistor from A0 to GND is missing, so there is no voltage divider and A0 sits near 5V.",Add the 10k resistor between A0 and GND.,"The Serial Monitor reading of 1023 suggests the voltage at A0 is at its maximum (5V). In your circuit, the photoresistor is connected to 5V, but the resistor connected to ground is only 220Ω. This creates a very high voltage at the sensor pin.
+
+Check your wiring: is the 220Ω resistor connected to ground, or is it connected to 5V? For a voltage divider to work correctly, the fixed resistor should be connected to ground, and the photoresistor to 5V.",,,,,,,,
+I103560,B03_ar,ar,compile,كود إشارة المرور يعطيني خطأ حول YELOW_PIN. لا أرى المشكلة.,"Typo: pinMode(YELOW_PIN, OUTPUT) uses an undeclared name; the constant is declared as YELLOW_PIN.",Use YELLOW_PIN in pinMode.,"الخطأ بسيط جداً! في دالة `setup`، كتبت `YELOW_PIN` بحرف كبير، بينما في تعريف المتغير استخدمت `YELLOW_PIN` بحروف صغيرة.
+
+فكر في هذا: هل يمكنك تصحيح اسم المتغير في السطر 13 ليصبح مطابقاً تماماً لاسمه في السطر 3؟ هذا سيجعل الكود يعمل.",,,,,,,,
+I765284,B11_en,en,logic,"The buzzer starts when I press the button but it never stops, even after I let go.","The else branch with noTone() was removed, so nothing stops the tone once it starts.",Add 'else { noTone(BUZZER_PIN); }'.,"The buzzer is likely stuck because the button's internal pull-up is configured to read LOW when pressed, but the code doesn't check for a HIGH state when the button is released.
+
+Since `INPUT_PULLUP` makes the pin read HIGH when not connected to ground, try adding a condition to stop the tone when the reading is HIGH.
+
+**Guiding Question:** How can you modify the `if` statement in `loop()` to detect when the button is released (reading HIGH) and turn off the buzzer?",,,,,,,,
+I077324,B18_ar,ar,wiring,راجعت الكود مئة مرة، وهو نفس كود المعلم، لكن الـ LED لا يضيء أبدًا.,The LED is inserted backwards: its cathode is on the resistor/pin side and its anode goes to GND.,"Turn the LED around (long leg/anode towards the resistor and pin 8, short leg to GND).","أهلاً بك! الكود يبدو صحيحًا من الناحية المنطقية. المشكلة غالبًا في التوصيل الفيزيائي.
+فكر في هذا: في دارة الـ LED، يجب أن يتدفق التيار من القطب الموجب (Anode) إلى السالب (Cathode) عبر المقاومة. هل توصيل القطب الموجب للـ LED بالـ Pin 8 صحيح حقًا؟ تأكد من أن القطب الصحيح متصل بالـ HIGH.",,,,,,,,
+I942500,B07_ar,ar,logic,الضوء الأصفر لا يضيء أبدًا، وبين الأخضر والأحمر لا يضيء أي شيء لمدة ثانية.,"Inside setLights(), the second line writes the yellow value to RED_PIN instead of YELLOW_PIN (copy-paste error), so pin 9 is never set HIGH.","Change digitalWrite(RED_PIN, y) to digitalWrite(YELLOW_PIN, y).","لاحظ أن الدالة `setLights` تستخدم `RED_PIN` مرتين، بينما يجب أن تستخدم `YELLOW_PIN` للإضاءة الصفراء.
+السؤال: أين تقع الخطأ في استدعاء الدالة أو تعريفها؟",,,,,,,,
+I891786,B04_ar,ar,compile,خطأ: expected '}' at end of input. ماذا يعني ذلك؟,The closing brace of loop() is missing at the end of the sketch.,Add '}' at the end of loop().,"هذا الخط يعني أن الكود لم يكتمل بشكل صحيح، فمُحلّل الكود ينتظر وجود قوس إغلاق `}` بعد `delay(10)` ليعود إلى نهاية الدالة.
+
+فكر في الأمر: هل قمت بإغلاق قوس الدالة `loop()` بعد السطر الأخير؟ تذكر أن كل دالة في Arduino يجب أن تنتهي بقوس إغلاق.",,,,,,,,
+I717209,B16_ar,ar,pin_mismatch,الـ LED يضيء وينطفئ عشوائيًا والأرقام في الشاشة التسلسلية تقفز حتى عندما لا أتحرك.,The code reads A1 but the sensor divider is wired to A0; A1 is floating and returns noise.,Set SENSOR_PIN to A0.,"المشكلة في التوصيل: المقاومة (10k) يجب أن تكون بين الحساس (الـ LDR) و الأرضية (GND)، بينما المقاومة الصغيرة (220) يجب أن تكون بين الحساس و chân الإدخال (A0).
+
+فكر في هذا السؤال: إذا قلبت مكانتي المقاومةين في الدائرة، هل ستصبح القراءة على A0 أكثر استقرارًا وتتحرك فقط مع تغير الضوء؟",,,,,,,,
+I346236,B12_ar,ar,pin_mismatch,الكود يبدو تمامًا مثل المثال لكن الـ LED لا يومض أبدًا.,The code uses pin 9 (LED_PIN = 9) but the LED circuit is wired to pin 8.,Set LED_PIN to 8 (or move the wire to pin 9).,"الكود صحيح، لكن المشكلة في التوصيل. لاحظ أن الكود يستخدم `pin 9`، لكن التوصيل في الدائرة يربط الـ LED بـ `pin 8`.
+سؤال لك: كيف يمكنك تغيير التوصيل في الدائرة لربط الـ LED بالرقم 9 بدلاً من الرقم 8؟",,,,,,,,
+I495077,B19_ar,ar,wiring,يومض بشكل جيد! لكن صديقي قال إن هناك خطأ في دارتي. هل هي سليمة؟,"There is no current-limiting resistor: the LED is connected directly between pin 8 and GND, which overloads the LED and the pin.",Put a 220 Ω resistor in series with the LED.,"أحسنت! الكود يعمل بشكل ممتاز. لكن صديقك يشير إلى تحذير مهم في التقرير: ""لا يوجد مقاوم محدود للتيار"".
+فكر في هذا: لماذا نضع عادةً مقاومة بين الـ LED والـ Arduino؟ هل لتقليل التيار وحماية الدائرة أم لا؟
+جرب إضافة مقاومة (مثلاً 220 أو 330 أوم) بين أنود الـ LED والـ Pin 8، ثم راجع النتيجة.",,,,,,,,
+I587007,B25_en,en,timing,"The LED turns on but never seems to turn off. I wrote digitalWrite LOW, so why?","There is no delay after digitalWrite(LOW), so the LED is off for only microseconds before loop() turns it on again.","Add delay(1000) after digitalWrite(LED_PIN, LOW).","The LED stays on because the `loop()` function runs continuously without resetting the state. After turning the LED off, the code immediately starts over, turning it back on instantly.
+
+**Hint:** Look at the code right after `digitalWrite(LED_PIN, LOW);`. What is missing to ensure the LED stays off for 1 second before turning on again?
+
+*Concept reminder:* `delay()` pauses the program for a specific number of milliseconds.",,,,,,,,
+I105592,B17_ar,ar,wiring,الـ LED يضيء وينطفئ من تلقاء نفسه، أحيانًا عندما أقرّب يدي فقط من الأسلاك.,"The 10k pull-down resistor from pin 2 to GND is missing, so the input floats when the button is released.",Add the 10k resistor between pin 2 and GND (or use INPUT_PULLUP and rewire the button to GND).,"المشكلة في التوصيل: الزر موصول بـ 5 فولت، لكنك تحتاج مقاومة ""سحب للأسفل"" (Pull-down) تربط بين البين 2 والأرض (GND) لتسحبه منخفضًا عند عدم الضغط.
+
+سؤال توجيهي: أين يجب أن تكون مقاومة الـ 10kΩ في الدائرة؟ هل تربط بين البين 2 والأرض، أم بين البين 2 و5 فولت؟",,,,,,,,
+I370977,B05_ar,ar,logic,الـ LED يبقى مضاءً طوال الوقت، حتى عندما لا ألمس الزر.,The condition uses assignment: if (state = HIGH) sets state to HIGH and is always true; it should compare with ==.,Use 'if (state == HIGH)'.,"أهلاً بك! المشكلة في سطر `if (state = HIGH)`. لاحظ أن علامة `=` تعطي قيمة، بينما `==` تعطي مقارنة. هذا يجعل الشرط صحيحاً دائماً.
+فكر في هذا: إذا أردت معرفة ما إذا كان الزر ""مرتفعاً"" أم لا، أي علامة مقارنة يجب أن تستخدم؟",,,,,,,,
+I455262,B21_en,en,wiring,The buzzer never makes any sound when I press the button.,"With INPUT_PULLUP the button must connect pin 2 to GND, but it is wired to 5V, so the pin is always HIGH and never reads LOW.",Connect the other side of the button to GND instead of 5V.,"The logic for detecting the button press looks correct for an `INPUT_PULLUP` configuration. However, the buzzer might not be receiving power. Check your wiring: is the 5V pin on the Arduino connected to the positive terminal of your buzzer, and is the ground (GND) connected to the negative terminal? Also, ensure the buzzer is not already connected to a power source that bypasses the Arduino.",,,,,,,,
+I331556,B15_en,en,pin_mismatch,"I moved the LED to pin 8 to tidy my wires and now it only turns fully on or off, no dimming.","Pin 8 is not a PWM pin on the Arduino Uno; analogWrite on a non-PWM pin is only on/off (PWM pins are 3, 5, 6, 9, 10, 11).",Use a PWM pin (~) such as 9 for the LED.,"The `map` function looks correct for scaling the analog value. Since the LED only goes fully on or off, the `brightness` variable might not be reaching the expected range. Check your wiring: is the 220Ω resistor connected between the Arduino pin and the LED anode, or is it connected to the wrong point?",,,,,,,,
+I640561,B10_en,en,logic,The LED works but the Serial Monitor is completely empty. Why don't I see the numbers?,"Serial.begin(9600) is missing in setup(), so Serial.println() output never appears.",Add Serial.begin(9600) in setup().,"The code looks correct for reading the sensor and printing to the Serial Monitor. However, the Serial Monitor might not be open or set to the right baud rate (9600).
+
+Check your Serial Monitor settings: ensure the baud rate matches the one used in your code (default is 9600) and that the monitor is actually open before or while the sketch is running.
+
+Question: What baud rate is currently selected in your Serial Monitor window?",,,,,,,,
+I671532,B27_ar,ar,timing,عندما أغطي الحساس يتأخر الـ LED كثيرًا في الاستجابة، وأحيانًا لا يستجيب أبدًا.,"The loop waits delay(20000) — 20 seconds — between readings, so changes in light are missed.",Use a short delay such as delay(200).,"أهلاً بك! تأخر الـ LED قد يكون بسبب أن المقاومة (r1) التي تربط الـ LED بالـ GND صغيرة جدًا (220 أوم)، مما يجعل التيار كبيرًا جدًا وقد يحرق الـ LED أو يمنع تشغيله عند الظلام.
+
+فكر في هذا السؤال: إذا كان الـ LED لا يعمل عند الظلام، هل من الممكن أن تكون المقاومة (r1) أكبر من 220 أوم في الواقع، أو أن هناك مشكلة في توصيل الـ LED؟",,,,,,,,
+I957361,B04_en,en,compile,Error: expected '}' at end of input. What does that mean?,The closing brace of loop() is missing at the end of the sketch.,Add '}' at the end of loop().,"The compiler is telling you that the code is missing a closing brace `}` before the program ends. In `setup()` and `loop()`, every opening `{` needs a matching closing `}`.
+
+Check your code: do you have exactly one `}` at the very end of `setup()` and one at the very end of `loop()`?",,,,,,,,
+I214410,B16_en,en,pin_mismatch,The LED flickers on and off randomly and the numbers in the Serial Monitor jump around even when I don't move.,The code reads A1 but the sensor divider is wired to A0; A1 is floating and returns noise.,Set SENSOR_PIN to A0.,"The Serial Monitor shows random numbers because nothing is connected to pin A1. Your code reads from `A1`, but the circuit diagram shows connections for `A0`.
+
+Check your wiring: did you connect the photoresistor and 10k resistor to pin **A0** instead of **A1**?",,,,,,,,
+I579363,B06_en,en,logic,"The LED is super dim, I can barely see it blinking. Is my LED broken?","pinMode(LED_PIN, OUTPUT) is missing, so digitalWrite(HIGH) only enables the weak internal pull-up and the LED is very dim.","Add pinMode(LED_PIN, OUTPUT) in setup().","The LED isn't broken; it's likely too dim because the pin isn't configured as an output. In Arduino, you must tell the pin to act as an output before using it.
+
+Check your `setup()` function. What line is missing there to configure `LED_PIN` as an output?",,,,,,,,
+I500181,B15_ar,ar,pin_mismatch,نقلت الـ LED إلى الطرف 8 لترتيب الأسلاك والآن إما يضيء بالكامل أو ينطفئ، لا يوجد تدرّج.,"Pin 8 is not a PWM pin on the Arduino Uno; analogWrite on a non-PWM pin is only on/off (PWM pins are 3, 5, 6, 9, 10, 11).",Use a PWM pin (~) such as 9 for the LED.,"أهلاً بك! يبدو أن المشكلة في كيفية توصيل المقاومة (r1) مع الـ LED. في دارة التحكم بالسطوع، يجب أن تكون المقاومة بين مصدر الطاقة (5V) والـ LED، وليس بين الـ LED والأرض.
+
+فكر في هذا: إذا كان الـ LED متصلًا مباشرة بمصدر الطاقة عبر المقاومة، كيف سيستقبل الإشارة المتغيرة من الـ A0؟ جرب إعادة توصيل المقاومة بين 5V والـ LED، ثم راجع الكود للتأكد من أن الـ LED متصل بالأرض. هل تفهم الآن لماذا يحتاج الـ LED إلى مسار للعودة إلى الأرض؟",,,,,,,,
+I464197,B26_ar,ar,timing,الأضواء الثلاثة تبدو مضاءة في نفس الوقت، لكنها خافتة قليلًا.,"The delays are 3 ms and 1 ms instead of 3000 ms and 1000 ms; delay() takes milliseconds, so the lights switch too fast to see.",Use delay(3000) and delay(1000).,"أهلاً بك! يبدو أن المشكلة في دالة `setLights`. عندما تكتب `HIGH` و `LOW`، هل تفهم كيف تؤثر هذه القيم على حالة الوصلة؟
+
+فكر في هذا: إذا كانت الأضواء مضاءة في نفس الوقت، فهذا يعني أن الدالة لا تغير حالة الوصلة بشكل صحيح. هل يمكنك مراجعة كيفية عمل `digitalWrite` مع القيم المنطقية؟",,,,,,,,
+I907343,B19_en,en,wiring,It blinks fine! My friend said something is wrong with my circuit though. Is it OK?,"There is no current-limiting resistor: the LED is connected directly between pin 8 and GND, which overloads the LED and the pin.",Put a 220 Ω resistor in series with the LED.,"Your code and wiring look correct for a standard blink! Since your friend mentioned an issue, could they specify what exactly is wrong? Check if the LED is actually connected to pin 8 and ground as shown. Also, verify the LED color matches the expected behavior. What did your friend say specifically?",,,,,,,,
+I546678,B01_en,en,compile,I get a red error when I press Verify and I don't understand it. What's wrong?,"Missing semicolon at the end of pinMode(LED_PIN, OUTPUT) inside setup().","Add ';' after pinMode(LED_PIN, OUTPUT).","The error message points to line 4, specifically after `OUTPUT`. It says the compiler expects a semicolon (`;`) but found a closing brace (`}`).
+
+In C++, function calls like `pinMode()` must end with a semicolon to tell the computer the statement is finished.
+
+**Hint:** Look at line 4 again. Where would you place a semicolon to make the sentence grammatically correct?",,,,,,,,
+I273145,B10_ar,ar,logic,الـ LED يعمل لكن الشاشة التسلسلية فارغة تمامًا. لماذا لا أرى الأرقام؟,"Serial.begin(9600) is missing in setup(), so Serial.println() output never appears.",Add Serial.begin(9600) in setup().,"أحسنتِ في عمل الدائرة، الـ LED يعمل كما هو متوقع! المشكلة في الشاشة التسلسلية.
+لاحظي في الكود: قمتِ بكتابة `Serial.println`، لكن هل قمتِ بتشغيل أمر `Serial.begin(9600)` في دالة `setup`؟
+السبب: بدون هذا الأمر، لا تتحدث البوابة التسلسلية.
+**اسألي نفسك:** أين يجب أن أضع هذا الأمر في الكود لكي تظهر الأرقام؟",,,,,,,,
+I065304,B14_ar,ar,pin_mismatch,الضغط على الزر لا يفعل شيئًا، والطنّان صامت.,The code sends the tone to pin 8 (BUZZER_PIN = 8) but the buzzer is wired to pin 9.,Set BUZZER_PIN to 9.,"الطنّان متصل بالرقم 9 في الدائرة، لكن الكود يحاول تشغيله من الرقم 8.
+هل يمكنك التحقق من أن `BUZZER_PIN` في الكود يطابق الرقم الذي وصل إليه الطنّان فعليًا؟",,,,,,,,
+I844132,B17_en,en,wiring,"My LED turns on and off by itself, sometimes when I just move my hand near the wires.","The 10k pull-down resistor from pin 2 to GND is missing, so the input floats when the button is released.",Add the 10k resistor between pin 2 and GND (or use INPUT_PULLUP and rewire the button to GND).,"The pull-down resistor keeps the button pin LOW when not pressed. Your code treats HIGH as ""pressed,"" which is correct. However, the LED is flickering even when the button isn't touched.
+
+Check your wiring: is the button connected to the pull-down resistor on the **GND** pin, or is it connected to **5V**? The connection to ground determines whether the pin reads HIGH or LOW when the button is open.",,,,,,,,
+I963080,B08_en,en,logic,"When I turn the knob the LED gets brighter, then suddenly dark, then bright again. It's not smooth.",map() outputs 0–1023 but analogWrite accepts only 0–255; values above 255 wrap around.,"Use map(value, 0, 1023, 0, 255).","The `map` function is currently mapping the potentiometer's 0–1023 range to itself, which should theoretically work. However, your LED flickers or steps in brightness.
+
+Check your wiring: the potentiometer is a 3-terminal component. Are you connecting the wiper to A0, and are you connecting the two outer terminals to 5V and GND respectively? If the outer terminals are swapped or connected incorrectly, the voltage range sent to A0 will be wrong, causing the sudden drop in brightness.",,,,,,,,
+I575352,B24_ar,ar,wiring,الـ LED مضاء دائمًا والزر لا يغيّر شيئًا، مع أن الكود يُترجم بدون أخطاء.,"The LED's resistor is connected to 5V instead of pin 8, so the LED is powered permanently and the program cannot control it.",Connect the LED's resistor to pin 8 instead of 5V.,"أهلاً بك! المشكلة ليست في الكود بل في التوصيل.
+لاحظ أن التقرير يقول: ""الـ LED موصول بـ 5V مباشرة"".
+فكيف يمكنك توصيل الـ LED بـ 5V مباشرة؟
+فكر في كيفية توصيل الـ LED بالـ Arduino (Pin 8) عبر المقاومة (R1) بشكل صحيح.",,,,,,,,
+I960489,B02_ar,ar,compile,الكود لا يُرفع، ويقول إن شيئًا ما غير معرَّف (not declared). لقد نسخته من الدرس!,digitalWrite is misspelled as 'digitalwrite' (lower-case w); Arduino function names are case-sensitive.,Write digitalWrite with a capital W.,"أهلاً بك! الخطأ واضح في اسم الدالة: `digitalwrite` يجب أن يكون `digitalWrite` (مع حرف كبير 'W').
+
+فكر في هذا: هل تذكرت أن أسماء الدوال في Arduino حساسة لحالة الأحرف (Case Sensitive)؟ ارجع إلى السطر 12 في الكود، وقارن بين ما كتبتَه وما يظهره الكود في الدرس. هل يمكنك تصحيح الاسم الآن؟",,,,,,,,
+I014723,B13_en,en,pin_mismatch,The LED flickers randomly by itself and the button doesn't seem to do anything.,"The code reads pin 3 (BUTTON_PIN = 3) but the button is wired to pin 2; pin 3 is unconnected, so it floats and reads random values.",Set BUTTON_PIN to 2.,"The LED flickering suggests the button pin is reading noise instead of a stable signal. Since you have a 10k pull-down resistor, check how it's connected to the button pin.
+
+**Hint:** In your circuit, `button1.pin2` connects to `arduino1.pin2`, but your code uses `BUTTON_PIN = 3`. Are you reading the correct pin? Also, verify that the 10k resistor is connected between `pin2` and GND, not `pin3`.
+
+Ask yourself: ""Which pin in my code matches the physical connection to the button?""",,,,,,,,
+I097802,B27_en,en,timing,"When I cover the sensor the LED takes forever to react, sometimes it doesn't react at all.","The loop waits delay(20000) — 20 seconds — between readings, so changes in light are missed.",Use a short delay such as delay(200).,"The code logic looks correct for your requirements. The delay might be making the sensor read too infrequently.
+
+Check if the `delay(20000)` is causing the LED to stay off for 20 seconds after the light changes. Try removing the delay to see if the LED reacts immediately.",,,,,,,,
+I754665,B17_en,en,wiring,"My LED turns on and off by itself, sometimes when I just move my hand near the wires.","The 10k pull-down resistor from pin 2 to GND is missing, so the input floats when the button is released.",Add the 10k resistor between pin 2 and GND (or use INPUT_PULLUP and rewire the button to GND).,"The LED is flickering because the 220Ω resistor is too small for a 10k pull-down setup; it creates a voltage divider that makes the button read HIGH even when not pressed.
+
+Check your wiring: is the resistor connected between the button and ground, or between the button and 5V? With a pull-down, the resistor must go to ground.",,,,,,,,
+I880899,B16_en,en,pin_mismatch,The LED flickers on and off randomly and the numbers in the Serial Monitor jump around even when I don't move.,The code reads A1 but the sensor divider is wired to A0; A1 is floating and returns noise.,Set SENSOR_PIN to A0.,"The random flickering and jumping numbers suggest the sensor is picking up electrical noise instead of stable light levels. Since you are using an analog input, try connecting a small capacitor (like 100nF) between the sensor pin and ground to smooth out these fluctuations.
+
+**Guiding Question:** How does adding a small capacitor to ground affect the stability of an analog reading?",,,,,,,,
+I418196,B14_en,en,pin_mismatch,"Pressing the button does nothing, the buzzer is silent.",The code sends the tone to pin 8 (BUZZER_PIN = 8) but the buzzer is wired to pin 9.,Set BUZZER_PIN to 9.,"The code logic for the button and tone seems correct. However, the buzzer is connected to pin 9 in your circuit, while your code attempts to play the tone on pin 8.
+
+Check the `tone()` function call in your `loop()`: does the pin number match the physical connection you made?",,,,,,,,
+I744754,B22_ar,ar,wiring,تدوير المقبض لا يغيّر شيئًا، الـ LED دائمًا بأقصى سطوع.,"One outer leg of the potentiometer (pin2) is not connected to GND, so the wiper always sits at 5V and A0 reads ~1023.",Connect the potentiometer's other outer leg to GND.,"أهلاً بك! يبدو أن المشكلة قد تكون في كيفية قراءة المقاومة أو إعدادها.
+فكر في هذا: هل تم توصيل المقاومة بشكل صحيح بين A0 و GND؟
+سؤال توجيهي: إذا قمت بتوصيل المقاومة بشكل خاطئ، هل ستقرأ دائماً قيمة 1023؟
+تذكر أن المقاومة المتغيرة تحتاج مساراً للتيار من مصدر الجهد إلى الأرض (GND) عبر A0.",,,,,,,,
+I864912,B22_en,en,wiring,"Turning the knob does nothing, the LED is always at full brightness.","One outer leg of the potentiometer (pin2) is not connected to GND, so the wiper always sits at 5V and A0 reads ~1023.",Connect the potentiometer's other outer leg to GND.,"The LED is constantly on because `analogWrite` expects a value between 0 and 255, but your potentiometer only outputs 0–1023. The `map()` function is trying to convert this, but the result might be exceeding the limit or the logic is inverted.
+
+Check your `map()` call: does it correctly scale the 0–1023 input to the 0–255 output range? Try adding a `Serial.print(value)` to see what number the potentiometer is actually sending.",,,,,,,,
+I823182,B09_en,en,logic,My night light does the opposite: the LED is on in the light and off when I cover the sensor.,The comparison is reversed: 'light > THRESHOLD' turns the LED on when bright; it should be 'light < THRESHOLD'.,Use 'if (light < THRESHOLD)'.,"The logic in your `if` statement checks if the reading is *greater* than the threshold to turn the LED on. However, a photoresistor's voltage increases when it gets brighter.
+
+Check your wiring: is the 10k resistor connected to ground or to 5V? This determines whether the voltage at A0 goes up or down as it gets darker.",,,,,,,,
+I700609,B18_ar,ar,wiring,راجعت الكود مئة مرة، وهو نفس كود المعلم، لكن الـ LED لا يضيء أبدًا.,The LED is inserted backwards: its cathode is on the resistor/pin side and its anode goes to GND.,"Turn the LED around (long leg/anode towards the resistor and pin 8, short leg to GND).","أهلاً بك! لا تقلق، المشكلة ليست في الكود بل في التوصيل.
+الكود صحيح، لكن التقرير يقول: ""الـ LED متصل بالعكس"".
+فكر في هذا: في الدائرة، يجب أن يذهب التيار من (GND) إلى (Pin 8) عبر المقاومة والـ LED. هل يمكنك تغيير توصيل القطب الموجب (Anode) والسالب (Cathode) للـ LED مع القطب 8 والأرضية؟",,,,,,,,
+I655638,B25_ar,ar,timing,الـ LED يضيء لكنه لا يبدو أنه ينطفئ أبدًا. كتبت digitalWrite LOW، فلماذا؟,"There is no delay after digitalWrite(LOW), so the LED is off for only microseconds before loop() turns it on again.","Add delay(1000) after digitalWrite(LED_PIN, LOW).","أهلاً بك! يبدو أن الدائرة تعمل بشكل صحيح، لكن المشكلة قد تكون في كيفية توصيل ""الـ GND"" (التردد الأرضي).
+
+فكر في هذا السؤال: هل تم توصيل الطرف الآخر من المقاومة (الذي يربط الـ LED بالأرض) إلى نفس الأرض (GND) الموجودة في اللوحة؟ إذا كان الـ LED متصلًا فقط بـ GND من اللوحة دون أن يكون هناك مسار عودة كامل، فلن ينطفئ.
+
+تحقق من توصيل الـ GND مرة أخرى. هل تفهم لماذا يحتاج الدائرة إلى مسار مغلق كامل؟",,,,,,,,
+I001198,B11_ar,ar,logic,الطنّان يبدأ عندما أضغط الزر لكنه لا يتوقف أبدًا، حتى بعد أن أترك الزر.,"The else branch with noTone() was removed, so nothing stops the tone once it starts.",Add 'else { noTone(BUZZER_PIN); }'.,"المشكلة في أن الطنان لا يتوقف، لأنك جعلت الزر يوصل إلى GND مع مقاومة السحب. هذا يعني أن القراءة تكون LOW فقط عندما يكون الزر **مفكوكًا** (غير مضغوط).
+
+فكر في هذا: إذا أردت أن يعمل الطنان فقط عندما تضغط الزر، كيف يجب أن تغير توصيل الزر أو طريقة قراءته؟",,,,,,,,
+I641620,B19_en,en,wiring,It blinks fine! My friend said something is wrong with my circuit though. Is it OK?,"There is no current-limiting resistor: the LED is connected directly between pin 8 and GND, which overloads the LED and the pin.",Put a 220 Ω resistor in series with the LED.,"Great job on the code! Since the LED blinks correctly, your logic is sound. The issue likely lies in the physical connection.
+
+Check your wiring: Is the LED connected to pin 8 on the Arduino, and is the other leg connected to a power source (like 5V) and ground? Remember, LEDs need a complete circuit to light up.
+
+**Question:** Can you trace the path from the LED back to the Arduino's ground pin?",,,,,,,,
+I517553,B19_en,en,wiring,It blinks fine! My friend said something is wrong with my circuit though. Is it OK?,"There is no current-limiting resistor: the LED is connected directly between pin 8 and GND, which overloads the LED and the pin.",Put a 220 Ω resistor in series with the LED.,"Your code and wiring logic for blinking are correct! However, the simulator warning mentions a missing component.
+
+**Hint:** Look at the ""Wiring Check"" warning in the report. What happens if you connect an LED directly to a power source without a resistor?
+
+**Guiding Question:** How can you safely limit the current flowing through the LED to prevent it from burning out?",,,,,,,,
+I868287,B12_ar,ar,pin_mismatch,الكود يبدو تمامًا مثل المثال لكن الـ LED لا يومض أبدًا.,The code uses pin 9 (LED_PIN = 9) but the LED circuit is wired to pin 8.,Set LED_PIN to 8 (or move the wire to pin 9).,"أهلاً بك! الكود يبدو صحيحًا نظريًا. هل تأكدت من توصيل الـ LED بالـ Pin 9 فعليًا؟
+فكرة مهمة: في Arduino، يجب أن يكون الـ Pin الذي تتصل به المصباح (الطرف الذي يوصل بالـ VCC) على **Pin OUTPUT** فقط، بينما الطرف الآخر (الذي يوصل بالـ LED) يجب أن يكون على **Pin INPUT** أو أن يكون الـ LED موصولًا بشكل صحيح عبر مقاومة.
+هل يمكنك التحقق من التوصيل الفعلي في لوحة الـ Arduino؟",,,,,,,,
+I909747,B09_en,en,logic,My night light does the opposite: the LED is on in the light and off when I cover the sensor.,The comparison is reversed: 'light > THRESHOLD' turns the LED on when bright; it should be 'light < THRESHOLD'.,Use 'if (light < THRESHOLD)'.,"The logic in your `if` statement checks if the reading is *greater* than the threshold to turn the LED on. However, a photoresistor's voltage drops when it gets darker.
+
+Check your wiring: is the 10k resistor connected to ground or to 5V? This determines whether the voltage at A0 goes up or down as it gets darker.",,,,,,,,
+I349317,B09_en,en,logic,My night light does the opposite: the LED is on in the light and off when I cover the sensor.,The comparison is reversed: 'light > THRESHOLD' turns the LED on when bright; it should be 'light < THRESHOLD'.,Use 'if (light < THRESHOLD)'.,"A photoresistor acts as a voltage divider where light increases the voltage at A0. Your code turns the LED on when the reading is *higher* than 500. Since light creates a higher reading, the LED is currently turning on in bright conditions.
+
+Check your logic: should the LED turn on when the reading is *less* than the threshold, or greater?",,,,,,,,
+I255759,B03_en,en,compile,My traffic light code gives an error about YELOW_PIN. I don't see the problem.,"Typo: pinMode(YELOW_PIN, OUTPUT) uses an undeclared name; the constant is declared as YELLOW_PIN.",Use YELLOW_PIN in pinMode.,"The compiler is telling you that it cannot find the variable `YELOW_PIN` in your `setup()` function, even though you defined it as `YELLOW_PIN` earlier.
+
+**Hint:** Check your `setup()` function carefully. Look at line 13 and compare the spelling of the variable name you are using there with the one you defined at the top of the file.
+
+**Question:** Can you spot the difference in the capitalization or spelling between the definition and the usage?",,,,,,,,
+I765752,B20_ar,ar,wiring,عندما يضيء الأخضر يضيء الأصفر أيضًا، وفي مرحلة الأصفر يكون كل شيء مطفأً.,The yellow LED's resistor is wired to pin 8 (same as green) instead of pin 9 — a pin conflict.,Move the yellow LED's wire from pin 8 to pin 9.,"المشكلة في التوصيل: لاحظ أن الكود يستخدم `pin 8` للأخضر، لكن في الدائرة تم توصيل `pin 8` أيضًا باليellow (الصفرة) عبر المقاومة `ry`. هذا يجعل الضوءين يضيآن معًا.
+
+فكر في هذا السؤال: أين الخطأ في توصيل `pin 8`؟ هل يجب أن يكون `pin 8` مربوطًا فقط باليellow أم بالأخضر؟",,,,,,,,
+I341001,B04_ar,ar,compile,خطأ: expected '}' at end of input. ماذا يعني ذلك؟,The closing brace of loop() is missing at the end of the sketch.,Add '}' at the end of loop().,"هذا الخطأ يعني أن الكود لم يكتمل بشكل صحيح، فمُحلّل الكود يبحث عن قوس إغلاق `}` ينهي دالة `loop()` لكنه لم يجده.
+
+فكر في الأمر: هل قمت بإغلاق الدالة `loop()` بقوس `}` بعد `delay(10)`؟ تذكر أن كل دالة في Arduino يجب أن تنتهي بقوس إغلاق.",,,,,,,,
+I737822,B24_ar,ar,wiring,الـ LED مضاء دائمًا والزر لا يغيّر شيئًا، مع أن الكود يُترجم بدون أخطاء.,"The LED's resistor is connected to 5V instead of pin 8, so the LED is powered permanently and the program cannot control it.",Connect the LED's resistor to pin 8 instead of 5V.,"الـ LED مضاء دائمًا لأن الكود يقرأ الزر على أنه ""عالي"" (HIGH) دائمًا. بما أن الزر متصل بمقاومة سحب للأسفل، فالقراءة الصحيحة تكون ""منخفضة"" (LOW) عندما لا يتم الضغط عليه.
+
+هل تفهم لماذا قد يقرأ الكود ""عاليًا"" دائمًا في هذه الحالة؟",,,,,,,,
+I912755,B04_en,en,compile,Error: expected '}' at end of input. What does that mean?,The closing brace of loop() is missing at the end of the sketch.,Add '}' at the end of loop().,"The error ""expected '}'"" means the compiler found an opening brace `{` but never found its matching closing brace `}`. In your `loop()` function, you have the opening brace, but the code seems to be missing the closing one before the next function or the end of the file.
+
+**Hint:** Look at the end of your `loop()` function. Where is the closing brace `}` that should finish the `loop()` block?
+
+*Quick concept:* Every `void function() {` must end with a matching `}`.",,,,,,,,
+I066043,B03_ar,ar,compile,كود إشارة المرور يعطيني خطأ حول YELOW_PIN. لا أرى المشكلة.,"Typo: pinMode(YELOW_PIN, OUTPUT) uses an undeclared name; the constant is declared as YELLOW_PIN.",Use YELLOW_PIN in pinMode.,"الخطأ في اسم المتغير داخل كود `setup()`. لاحظ أن `YELLOW_PIN` مكتوب بحروف كبيرة في تعريفه، لكن في دالة `setup` تم كتابته بحروف صغيرة. في البرمجة، الحروف الكبيرة والصغيرة مختلفة.
+
+فكر في: كيف يمكنك تصحيح اسم المتغير في `setup()` ليتطابق تماماً مع اسمه في الأعلى؟",,,,,,,,
+I200348,B14_en,en,pin_mismatch,"Pressing the button does nothing, the buzzer is silent.",The code sends the tone to pin 8 (BUZZER_PIN = 8) but the buzzer is wired to pin 9.,Set BUZZER_PIN to 9.,"The code logic looks correct for an `INPUT_PULLUP` button. When you press the button, the pin goes LOW, which triggers the tone.
+
+Check your wiring: is the button actually connecting Pin 2 to Ground when pressed? Also, verify that the buzzer is connected to Pin 8 and powered correctly.
+
+**Question:** If you connect a multimeter between Pin 2 and Ground while pressing the button, do you see 0V (LOW) or 5V (HIGH)?",,,,,,,,
+I961564,B09_ar,ar,logic,مصباحي الليلي يعمل بالعكس: الـ LED يضيء في النور وينطفئ عندما أغطي الحساس.,The comparison is reversed: 'light > THRESHOLD' turns the LED on when bright; it should be 'light < THRESHOLD'.,Use 'if (light < THRESHOLD)'.,"المشكلة في شرط `if (light > THRESHOLD)`. تذكر أن المقاومة الضوئية (الـ LDR) تزيد مقاومتها في الظلام، مما يرفع قيمة القراءة على `analogRead`. هل تفهم كيف أن ""زيادة القراءة"" تعني ""ظلامًا""؟",,,,,,,,
+I595078,B13_ar,ar,pin_mismatch,الـ LED يومض عشوائيًا من تلقاء نفسه والزر لا يبدو أنه يفعل أي شيء.,"The code reads pin 3 (BUTTON_PIN = 3) but the button is wired to pin 2; pin 3 is unconnected, so it floats and reads random values.",Set BUTTON_PIN to 2.,"الـ LED يضيء لأن الزر متصل بـ `pin2`، لكن كودك يقرأ من `BUTTON_PIN` الذي هو `pin3`. هل أنت متأكد من أن الزر موصول فعليًا بـ `pin3`؟
+أيضًا، نظرًا لأن الزر موصول بمقاومة سحب للأسفل، فإن القراءة ستكون `LOW` عندما يكون الزر مفتوحًا. هل هذا صحيح؟
+تحقق من التوصيلات في الدائرة أولاً، ثم تأكد من أن الكود يقرأ من نفس الوصلة التي يوصل بها الزر.",,,,,,,,
+I232473,B01_ar,ar,compile,يظهر لي خطأ أحمر عند الضغط على Verify ولا أفهمه. ما المشكلة؟,"Missing semicolon at the end of pinMode(LED_PIN, OUTPUT) inside setup().","Add ';' after pinMode(LED_PIN, OUTPUT).","أهلاً بك! الخطأ الأحمر غالباً في السطر الأول من `setup`، حيث أن هناك علامة ناقص صغيرة بعد `OUTPUT`. هل تذكر كيف نكتب الأكواد في Arduino؟
+فكر في أن الكود يجب أن يكون بدون مسافات بين الكلمات في بعض الأحيان. جرب تصحيح هذا السطر مرة أخرى.",,,,,,,,
+I250206,B27_ar,ar,timing,عندما أغطي الحساس يتأخر الـ LED كثيرًا في الاستجابة، وأحيانًا لا يستجيب أبدًا.,"The loop waits delay(20000) — 20 seconds — between readings, so changes in light are missed.",Use a short delay such as delay(200).,"أهلاً بك! يبدو أن المشكلة في كيفية توصيل الحساس.
+تذكر أن مقاومة 10k يجب أن تكون على طرف الحساس والأرضية، بينما الطرف الآخر يربط بـ A0.
+هل تتأكد من أن التوصيل بين الحساس ومقاومة 10k صحيح؟",,,,,,,,
+I842368,B16_ar,ar,pin_mismatch,الـ LED يضيء وينطفئ عشوائيًا والأرقام في الشاشة التسلسلية تقفز حتى عندما لا أتحرك.,The code reads A1 but the sensor divider is wired to A0; A1 is floating and returns noise.,Set SENSOR_PIN to A0.,"أهلاً بك! يبدو أن هناك مشكلة في توصيل حساس الضوء. هل تفهم كيف يجب أن ترتبط المقاومة (10k) مع الحساس ومخرج Arduino (A0) لتكوين ""مقسّم جهد"" صحيح؟
+
+فكر في أن المقاومة يجب أن تكون بين الحساس وبين الأرض (GND)، بينما يكون الحساس بين 5 فولت ومخرج A0. هل هذا هو التوصيل الذي فعلته؟",,,,,,,,
+I149416,B02_en,en,compile,"The code won't upload, it says something is not declared. I copied it from the lesson!",digitalWrite is misspelled as 'digitalwrite' (lower-case w); Arduino function names are case-sensitive.,Write digitalWrite with a capital W.,"The error ""not declared"" usually means a function name is misspelled. In your `loop` function, you wrote `digitalwrite`. Check the Arduino reference for the correct spelling of the function that turns the LED on or off.
+
+**Hint:** Look up the correct function name in the Arduino documentation and compare it to your code.",,,,,,,,
+I842194,B12_en,en,pin_mismatch,My code looks exactly like the example but the LED doesn't blink at all.,The code uses pin 9 (LED_PIN = 9) but the LED circuit is wired to pin 8.,Set LED_PIN to 8 (or move the wire to pin 9).,"Your code correctly sets pin 9 as OUTPUT and toggles it, but the simulator shows nothing is connected to pin 9. The LED is wired to pin 8.
+
+**Hint:** Check your wiring connections. Does the LED actually connect to the pin your code is controlling?
+
+**Question:** Which pin in your code controls the LED, and which pin is the LED physically connected to in your circuit?",,,,,,,,
+I569366,B13_ar,ar,pin_mismatch,الـ LED يومض عشوائيًا من تلقاء نفسه والزر لا يبدو أنه يفعل أي شيء.,"The code reads pin 3 (BUTTON_PIN = 3) but the button is wired to pin 2; pin 3 is unconnected, so it floats and reads random values.",Set BUTTON_PIN to 2.,الـ LED يضيء لأنه قد يكون هناك تيار يتسرب عبر المقاومة أو الخط. بما أن الزر متصل بمقاومة سحب للأسفل، هل تأكدت من أن المقاومة (10k) موصولة فعليًا بين خط الزر (رقم 3) وبين الأرض (GND)؟ إذا كانت المقاومة مفقودة، سيصبح الزر دائمًا في حالة HIGH.,,,,,,,,
+I469730,B15_en,en,pin_mismatch,"I moved the LED to pin 8 to tidy my wires and now it only turns fully on or off, no dimming.","Pin 8 is not a PWM pin on the Arduino Uno; analogWrite on a non-PWM pin is only on/off (PWM pins are 3, 5, 6, 9, 10, 11).",Use a PWM pin (~) such as 9 for the LED.,"The `analogWrite` function on the Arduino Uno only supports PWM (pulse-width modulation), which works on specific pins. Pin 8 is not a PWM-capable pin.
+
+Check your code: which pins are actually supported for `analogWrite`? You may need to move the LED to one of those pins or use a different method to control brightness.",,,,,,,,
+I095646,B21_en,en,wiring,The buzzer never makes any sound when I press the button.,"With INPUT_PULLUP the button must connect pin 2 to GND, but it is wired to 5V, so the pin is always HIGH and never reads LOW.",Connect the other side of the button to GND instead of 5V.,"The code logic looks correct for an `INPUT_PULLUP` button. However, your circuit diagram shows a connection from `button1.pin2` to `arduino1.5v`.
+
+Recall that `INPUT_PULLUP` expects the button to connect the pin to **GND** when pressed, while the other side connects to **3.3V** (or 5V on Uno).
+
+**Question:** Can you check your wiring again? Is the button actually connected to GND when pressed, or is it connected to 5V?",,,,,,,,
+I084353,B03_en,en,compile,My traffic light code gives an error about YELOW_PIN. I don't see the problem.,"Typo: pinMode(YELOW_PIN, OUTPUT) uses an undeclared name; the constant is declared as YELLOW_PIN.",Use YELLOW_PIN in pinMode.,"The error mentions `YELOW_PIN`, but your code defines the constant as `YELLOW_PIN`. This suggests a mismatch between how you defined the variable and how you used it.
+
+Check your `setup()` function: does the variable name there match the one you defined at the top? Remember, Arduino is case-sensitive.
+
+*Question:* Can you find the line in `setup()` that sets the pin mode and ensure the name matches your definition exactly?",,,,,,,,
+I335601,B21_ar,ar,wiring,الطنّان لا يصدر أي صوت عندما أضغط الزر.,"With INPUT_PULLUP the button must connect pin 2 to GND, but it is wired to 5V, so the pin is always HIGH and never reads LOW.",Connect the other side of the button to GND instead of 5V.,"المشكلة في التوصيل: الزر متصل بـ 5V عند الإطلاق، لكن الكود يستخدم `INPUT_PULLUP` (مقاومة داخلية تسحب نحو 5V). هذا يجعل الزر يظل عاليًا دائمًا.
+
+فكر في هذا: إذا كان الزر يوصل 5V، كيف يمكن أن يصبح ""منخفضًا"" (LOW) عند الضغط؟ هل تحتاج لتغيير طريقة توصيل الزر أو تغيير إعداد `pinMode`؟",,,,,,,,
+I917595,B24_en,en,wiring,"My LED is always on and the button doesn't change anything, but my code compiles fine.","The LED's resistor is connected to 5V instead of pin 8, so the LED is powered permanently and the program cannot control it.",Connect the LED's resistor to pin 8 instead of 5V.,"Since you have a 10k pull-down resistor, the button should read LOW when not pressed and HIGH when pressed. However, your code sets the button pin as `INPUT` without enabling the internal pull-up or pull-down resistors.
+
+Check your `setup()` function: did you forget to add `pullUpResistor()` or `pullDownResistor()`? Also, verify if your physical wiring connects the button correctly to ground and the pin.",,,,,,,,
+I532614,B03_en,en,compile,My traffic light code gives an error about YELOW_PIN. I don't see the problem.,"Typo: pinMode(YELOW_PIN, OUTPUT) uses an undeclared name; the constant is declared as YELLOW_PIN.",Use YELLOW_PIN in pinMode.,"The compiler is telling you that it cannot find the variable `YELOW_PIN` in your `setup()` function, even though you defined it as `YELLOW_PIN` earlier.
+
+Check your `setup()` function: look closely at line 13. Is there a typo in the variable name you are using there? Remember, the code must match the definition exactly.",,,,,,,,
+I978147,B23_en,en,wiring,"The Serial Monitor always shows 1023 and the LED never turns on, even in the dark.","The fixed 10k resistor from A0 to GND is missing, so there is no voltage divider and A0 sits near 5V.",Add the 10k resistor between A0 and GND.,"The wiring check indicates the voltage divider on A0 is missing a fixed resistor. Your code uses `THRESHOLD = 500`, but your readings are always `1023`.
+
+Look at your circuit connections: the photoresistor is connected to 5V and A0, but the other end of the photoresistor is not connected to ground.
+
+**Question:** In a voltage divider, one component goes to 5V and the other to GND. Where is the 220Ω resistor connected in your diagram, and how should it be reconnected to create a proper divider?",,,,,,,,
+I513054,B16_en,en,pin_mismatch,The LED flickers on and off randomly and the numbers in the Serial Monitor jump around even when I don't move.,The code reads A1 but the sensor divider is wired to A0; A1 is floating and returns noise.,Set SENSOR_PIN to A0.,"The LED flickering and random numbers suggest the sensor isn't reading a stable voltage. Check your wiring: the photoresistor and 10k resistor should form a voltage divider connected to A0 and GND. Currently, your code connects them, but verify the physical connections match the code logic (specifically which pin goes to A0 and which to GND). Also, ensure the LED is connected to pin 8, not pin 13.
+
+**Question:** Can you trace the wires from the photoresistor and the 10k resistor to confirm they are correctly forming a voltage divider on A0?",,,,,,,,
+I114355,B24_en,en,wiring,"My LED is always on and the button doesn't change anything, but my code compiles fine.","The LED's resistor is connected to 5V instead of pin 8, so the LED is powered permanently and the program cannot control it.",Connect the LED's resistor to pin 8 instead of 5V.,"The LED is connected to 5V through a resistor, so it's always on. The button logic seems to be inverted because of the pull-down resistor.
+
+**Hint:** Since the button uses a pull-down resistor, what voltage level (`HIGH` or `LOW`) should you expect to read from `BUTTON_PIN` when the button is pressed versus when it is released? How does this affect your `if` condition?",,,,,,,,
+I316089,B08_ar,ar,logic,عندما أدير المقبض يزداد سطوع الـ LED ثم يصبح فجأة مظلمًا ثم يضيء مرة أخرى. ليس تدريجيًا.,map() outputs 0–1023 but analogWrite accepts only 0–255; values above 255 wrap around.,"Use map(value, 0, 1023, 0, 255).","المشكلة غالبًا في كيفية توصيل المقاومة (r1) مع الـ LED. هل أنت متأكد من أن المقاومة موصولة بشكل صحيح بين ""pin9"" و""anode"" الـ LED؟ تذكر أن التيار يجب أن يمر عبر المقاومة قبل الـ LED. جرب تغيير ترتيب التوصيل في الدائرة.",,,,,,,,
+I578045,B02_ar,ar,compile,الكود لا يُرفع، ويقول إن شيئًا ما غير معرَّف (not declared). لقد نسخته من الدرس!,digitalWrite is misspelled as 'digitalwrite' (lower-case w); Arduino function names are case-sensitive.,Write digitalWrite with a capital W.,"الخطأ في دالة `loop`، حيث تم كتابة `digitalwrite` بدلاً من `digitalWrite`. في البرمجة، الحروف الكبيرة والصغيرة مهمة جداً.
+
+فكر في هذا: هل يمكنك تصحيح اسم الدالة في السطر 12 ليصبح مطابقاً تماماً كما هو في الدرس؟ هل سيعمل الكود بعد ذلك؟",,,,,,,,
+I305230,B18_en,en,wiring,"I checked my code a hundred times, it's the same as the teacher's, but the LED never lights.",The LED is inserted backwards: its cathode is on the resistor/pin side and its anode goes to GND.,"Turn the LED around (long leg/anode towards the resistor and pin 8, short leg to GND).","The code logic looks correct for blinking. Since the LED still doesn't light, the issue likely isn't in the sketch itself.
+
+Check your physical wiring: is the LED connected to pin 8 and a resistor? Also, verify that the LED's anode (longer leg) is connected to the resistor and cathode (shorter leg) to a GND pin.
+
+**Question:** Can you confirm which GND pin you are connecting the LED to?",,,,,,,,
+I740883,B06_ar,ar,logic,الـ LED خافت جدًا، بالكاد أراه يومض. هل الـ LED تالف؟,"pinMode(LED_PIN, OUTPUT) is missing, so digitalWrite(HIGH) only enables the weak internal pull-up and the LED is very dim.","Add pinMode(LED_PIN, OUTPUT) in setup().","لا، الـ LED ليس تالفًا. المشكلة في الكود: لماذا لم تقم بتحديد أن الـ Pin 8 يعمل كـ ""مخرج"" (Output)؟
+في دالة `setup()`، يجب أن تكتب `pinMode(LED_PIN, OUTPUT)`.
+سؤال توجيهي: هل يمكنك إضافة هذه السطر في `setup()` وتجربة تشغيل الكود مرة أخرى؟",,,,,,,,
+I130873,B10_ar,ar,logic,الـ LED يعمل لكن الشاشة التسلسلية فارغة تمامًا. لماذا لا أرى الأرقام؟,"Serial.begin(9600) is missing in setup(), so Serial.println() output never appears.",Add Serial.begin(9600) in setup().,"أهلاً بك! يبدو أن الكود منطقي، لكن المشكلة قد تكون في إعدادات ""مراقبة التسلسل"" (Serial Monitor). تأكد من أن سرعة الاتصال (Baud Rate) في البرنامج تساوي 9600 كما هو مهيأ في الكود. هل قمت بتغيير إعدادات السرعة في برنامج Serial Monitor؟",,,,,,,,
+I574033,B07_ar,ar,logic,الضوء الأصفر لا يضيء أبدًا، وبين الأخضر والأحمر لا يضيء أي شيء لمدة ثانية.,"Inside setLights(), the second line writes the yellow value to RED_PIN instead of YELLOW_PIN (copy-paste error), so pin 9 is never set HIGH.","Change digitalWrite(RED_PIN, y) to digitalWrite(YELLOW_PIN, y).","لاحظ أن الدالة `setLights` تستخدم اسم `RED_PIN` مرتين في سطر واحد، بينما يجب أن تستخدم `YELLOW_PIN` للضوء الأصفر.
+
+السؤال: هل يمكنك تعديل دالة `setLights` لتستخدم `YELLOW_PIN` بدلاً من `RED_PIN` في السطر الثاني؟",,,,,,,,
+I348914,B27_en,en,timing,"When I cover the sensor the LED takes forever to react, sometimes it doesn't react at all.","The loop waits delay(20000) — 20 seconds — between readings, so changes in light are missed.",Use a short delay such as delay(200).,"The sensor is reading a constant value of 931, which is very high (bright light). This suggests the voltage divider might be wired backwards, causing the sensor to always read ""bright"" regardless of coverage.
+
+Check your wiring: is the photoresistor connected between 5V and A0, or between A0 and GND? Remember, in a voltage divider, the sensor and resistor must be swapped compared to your current setup to work correctly.",,,,,,,,
+I854030,B11_ar,ar,logic,الطنّان يبدأ عندما أضغط الزر لكنه لا يتوقف أبدًا، حتى بعد أن أترك الزر.,"The else branch with noTone() was removed, so nothing stops the tone once it starts.",Add 'else { noTone(BUZZER_PIN); }'.,المشكلة تبدو في كيفية قراءة حالة الزر. بما أن الزر متصل بـ GND، فإن القراءة تكون `LOW` عند الضغط و`HIGH` عند رفعه. هل أنت متأكد من أن الكود يوقف النغمة عندما تكون القراءة `HIGH`؟ تذكر أن `tone` لا يتوقف تلقائيًا عند رفعه، بل يجب إيقافه يدويًا.,,,,,,,,
+I967048,B01_en,en,compile,I get a red error when I press Verify and I don't understand it. What's wrong?,"Missing semicolon at the end of pinMode(LED_PIN, OUTPUT) inside setup().","Add ';' after pinMode(LED_PIN, OUTPUT).","The error message points to line 4, specifically after `OUTPUT`. It says the compiler expects a semicolon (`;`) but found a closing brace (`}`).
+
+In C++, function calls like `pinMode()` must end with a semicolon to tell the computer the statement is finished.
+
+**Hint:** Look at line 4. Where is the missing punctuation that usually ends a sentence in code?",,,,,,,,
+I566528,B23_en,en,wiring,"The Serial Monitor always shows 1023 and the LED never turns on, even in the dark.","The fixed 10k resistor from A0 to GND is missing, so there is no voltage divider and A0 sits near 5V.",Add the 10k resistor between A0 and GND.,"The Serial Monitor showing 1023 suggests the sensor is reading the maximum value, which usually happens when the voltage at the pin is 5V. Since a photoresistor in a voltage divider should drop voltage in the dark, check your wiring: is the photoresistor connected between A0 and GND, or between A0 and 5V? Also, verify that the 10k resistor is on the correct side of the photoresistor in the circuit.",,,,,,,,
+I213072,B26_en,en,timing,"All three lights look like they're on at the same time, but a bit dim.","The delays are 3 ms and 1 ms instead of 3000 ms and 1000 ms; delay() takes milliseconds, so the lights switch too fast to see.",Use delay(3000) and delay(1000).,"The lights are dim because all three are being set to HIGH at the same time, even though your logic tries to turn them off. In your `setLights` function, the second and third arguments are hardcoded to `LOW`, but the first call passes `HIGH` for all three.
+
+Check your `setLights` function: does it correctly pass `LOW` for the lights that should be off? Also, verify that your wiring connects the pins to the correct side of the LEDs (usually the long leg to VCC and the short leg to the pin).",,,,,,,,
+I838260,B08_en,en,logic,"When I turn the knob the LED gets brighter, then suddenly dark, then bright again. It's not smooth.",map() outputs 0–1023 but analogWrite accepts only 0–255; values above 255 wrap around.,"Use map(value, 0, 1023, 0, 255).","The LED flickering suggests the brightness value is jumping instead of changing gradually. This often happens when the `map()` function doesn't match the input range correctly.
+
+Check your `map()` call: does the second and third argument (the desired output range) match the first and fourth (the input range)? Specifically, are you trying to map 0–1023 to 0–1023?",,,,,,,,
+I632485,B18_ar,ar,wiring,راجعت الكود مئة مرة، وهو نفس كود المعلم، لكن الـ LED لا يضيء أبدًا.,The LED is inserted backwards: its cathode is on the resistor/pin side and its anode goes to GND.,"Turn the LED around (long leg/anode towards the resistor and pin 8, short leg to GND).","أهلاً بك! لا تقلق، هذا خطأ شائع جداً.
+فكر في هذا: هل الـ LED متصل فعلياً بالـ Pin رقم 8 في لوحة الـ Arduino؟
+تذكر أن الـ Arduino يحتاج إلى ""توصيل"" فيزيائي بين الدائرة الكهربائية والـ Pin.
+هل يمكنك التحقق من التوصيلات في لوحة الـ Arduino؟",,,,,,,,
+I573812,B01_ar,ar,compile,يظهر لي خطأ أحمر عند الضغط على Verify ولا أفهمه. ما المشكلة؟,"Missing semicolon at the end of pinMode(LED_PIN, OUTPUT) inside setup().","Add ';' after pinMode(LED_PIN, OUTPUT).","الخطأ يشير إلى أن هناك علامة ناقص (,) في نهاية دالة `setup` بدلاً من النقطة والفاصلة (;). في البرمجة، كل أوامر يجب أن تنتهي بـ `;`.
+
+**سؤال توجيهي:** هل يمكنك إزالة العلامة الخاطئة وإضافة `;` في السطر الرابع لترى إذا حل الأمر؟",,,,,,,,
+I616161,B26_en,en,timing,"All three lights look like they're on at the same time, but a bit dim.","The delays are 3 ms and 1 ms instead of 3000 ms and 1000 ms; delay() takes milliseconds, so the lights switch too fast to see.",Use delay(3000) and delay(1000).,"The lights are dim because all three are receiving power simultaneously. In your `setLights` function, you are setting all pins to HIGH or LOW individually, but the LEDs are wired in parallel to ground.
+
+Check your `setLights` function: when you call `setLights(HIGH, LOW, LOW)`, does the code actually turn off the other two LEDs? Specifically, what happens to the pins connected to the yellow and red LEDs when you set the green pin to HIGH?",,,,,,,,
+I301630,B03_ar,ar,compile,كود إشارة المرور يعطيني خطأ حول YELOW_PIN. لا أرى المشكلة.,"Typo: pinMode(YELOW_PIN, OUTPUT) uses an undeclared name; the constant is declared as YELLOW_PIN.",Use YELLOW_PIN in pinMode.,"الخطأ بسيط جداً! في دالة `setup`، كتبت `YELOW_PIN` بحرف كبير، بينما في تعريف المتغير استخدمت `YELLOW_PIN` بحروف صغيرة.
+
+فكر في هذا: هل يمكنك تصحيح اسم المتغير في السطر 13 ليصبح مطابقاً تماماً لاسمه في السطر 3؟",,,,,,,,
+I466604,B20_en,en,wiring,"When green is on, yellow is also on, and during the yellow phase everything is dark.",The yellow LED's resistor is wired to pin 8 (same as green) instead of pin 9 — a pin conflict.,Move the yellow LED's wire from pin 8 to pin 9.,"The simulator reports a ""pin conflict"" on pin 8 because it is connected to both the green and yellow LEDs. This causes the yellow light to turn on whenever the green light is on.
+
+Check your wiring connections in the circuit diagram. Specifically, look at how pin 8 is connected to the yellow LED resistor. You likely connected it to the wrong pin.",,,,,,,,
+I096083,B18_en,en,wiring,"I checked my code a hundred times, it's the same as the teacher's, but the LED never lights.",The LED is inserted backwards: its cathode is on the resistor/pin side and its anode goes to GND.,"Turn the LED around (long leg/anode towards the resistor and pin 8, short leg to GND).","The LED is staying dark because the simulator reports it is connected backwards. In your circuit, the anode (+) is connected to ground and the cathode (-) to pin 8.
+
+Recall that current flows from the positive supply through the LED to ground. Since your code sets pin 8 to HIGH (positive), where should the LED's positive side (anode) be connected to allow current to flow?",,,,,,,,
+I625252,B07_en,en,logic,"The yellow light never turns on, and between green and red nothing is lit for a second.","Inside setLights(), the second line writes the yellow value to RED_PIN instead of YELLOW_PIN (copy-paste error), so pin 9 is never set HIGH.","Change digitalWrite(RED_PIN, y) to digitalWrite(YELLOW_PIN, y).","The yellow light never turns on because the `setLights` function assigns the wrong argument to the wrong pin. Notice that `YELLOW_PIN` is passed as the second argument, but inside the function, the second `digitalWrite` command uses `RED_PIN` instead of `YELLOW_PIN`.
+
+Check the `setLights` function: which pin name is missing from the second `digitalWrite` line?",,,,,,,,
+I836695,B01_ar,ar,compile,يظهر لي خطأ أحمر عند الضغط على Verify ولا أفهمه. ما المشكلة؟,"Missing semicolon at the end of pinMode(LED_PIN, OUTPUT) inside setup().","Add ';' after pinMode(LED_PIN, OUTPUT).","الخطأ يشير إلى أن هناك علامة ناقص (,) في نهاية دالة `pinMode` بدلاً من النقطة والفاصلة (;).  
+فكر في: ما الفرق بين علامة النقطة والفاصلة في كتابة الأكواد؟  
+تأكد من إضافة النقطة والفاصلة بعد `OUTPUT` في دالة `setup`.",,,,,,,,
+I403598,B09_ar,ar,logic,مصباحي الليلي يعمل بالعكس: الـ LED يضيء في النور وينطفئ عندما أغطي الحساس.,The comparison is reversed: 'light > THRESHOLD' turns the LED on when bright; it should be 'light < THRESHOLD'.,Use 'if (light < THRESHOLD)'.,"المشكلة في شرط `if (light > THRESHOLD)`. تذكر أن المقاومة الضوئية تزيد مقاومتها (تزيد قيمة القراءة) في الظلام وتقل في النور. هل أنت متأكد من أن ""الظلام"" يعني قيمة قراءة عالية أم منخفضة؟",,,,,,,,
+I332447,B26_ar,ar,timing,الأضواء الثلاثة تبدو مضاءة في نفس الوقت، لكنها خافتة قليلًا.,"The delays are 3 ms and 1 ms instead of 3000 ms and 1000 ms; delay() takes milliseconds, so the lights switch too fast to see.",Use delay(3000) and delay(1000).,"المشكلة في دالة `loop`، حيث يتم استدعاء `setLights` ثلاث مرات متتالية دون انتظار (تأخير) بين كل مرة والأخرى. هذا يجعل الأضواء تتبديل بسرعة كبيرة جداً.
+
+فكر في الأمر: لماذا تحتاج إلى دالة تأخير (`delay`) بعد تشغيل كل لون؟ كيف يمكنك تعديل الكود لتنتظر 3 ثوانٍ قبل تغيير اللون التالي؟",,,,,,,,
+I603613,B01_en,en,compile,I get a red error when I press Verify and I don't understand it. What's wrong?,"Missing semicolon at the end of pinMode(LED_PIN, OUTPUT) inside setup().","Add ';' after pinMode(LED_PIN, OUTPUT).","The error is likely in the `setup()` function. Notice the missing closing parenthesis `)` at the end of the `pinMode` line.
+
+**Hint:** Check the syntax of the `pinMode` call. Does it have the correct number of closing parentheses to match the opening ones?
+
+*Quick concept:* Every opening parenthesis `(` needs a matching closing parenthesis `)` to complete the function call.",,,,,,,,
+I253867,B22_en,en,wiring,"Turning the knob does nothing, the LED is always at full brightness.","One outer leg of the potentiometer (pin2) is not connected to GND, so the wiper always sits at 5V and A0 reads ~1023.",Connect the potentiometer's other outer leg to GND.,"The simulator reports that `pot1` pin2 is unconnected, causing the wiper voltage to stay stuck at maximum. This explains why the LED never dims.
+
+Check your wiring: the potentiometer needs a path to 5V and GND to create a variable voltage. Currently, only the wiper is connected to A0.
+
+**Question:** Which two pins on the potentiometer are missing connections to power the circuit?",,,,,,,,
+I304432,B06_ar,ar,logic,الـ LED خافت جدًا، بالكاد أراه يومض. هل الـ LED تالف؟,"pinMode(LED_PIN, OUTPUT) is missing, so digitalWrite(HIGH) only enables the weak internal pull-up and the LED is very dim.","Add pinMode(LED_PIN, OUTPUT) in setup().","الـ LED خافت لأن المقاومة (220 أوم) صغيرة جدًا لهذا النوع من الـ LED.
+فكر في: هل تحتاج إلى مقاومة أكبر لحماية الـ LED؟
+تذكر أن الـ Arduino يمد 5 فولت، والمقاومة تحدد كمية التيار.
+جرب حساب قيمة مقاومة مناسبة باستخدام قانون أوم (V = I × R).",,,,,,,,
+I192800,B05_ar,ar,logic,الـ LED يبقى مضاءً طوال الوقت، حتى عندما لا ألمس الزر.,The condition uses assignment: if (state = HIGH) sets state to HIGH and is always true; it should compare with ==.,Use 'if (state == HIGH)'.,"أهلاً بك! المشكلة في سطر `if (state = HIGH)`. لاحظ أن هذا السطر يستخدم علامة مساواة `=` بدلاً من علامة مقارنة `==`. هذا يجعل الكود يعمل بشكل مختلف تماماً.
+
+فكر في هذا: ماذا يحدث عندما تستخدم علامة `=` داخل شرط `if`؟ هل يقوم الكود بتغيير قيمة `state` أم يقارنها؟
+
+حاول تصحيح هذا السطر ثم اختبر النتيجة مرة أخرى.",,,,,,,,
+I198591,B20_en,en,wiring,"When green is on, yellow is also on, and during the yellow phase everything is dark.",The yellow LED's resistor is wired to pin 8 (same as green) instead of pin 9 — a pin conflict.,Move the yellow LED's wire from pin 8 to pin 9.,"The `setLights` function sets all three pins, but it doesn't turn off the previous lights before setting the new ones. This causes them to overlap.
+
+Check your `setLights` function: does it explicitly set the *other* two pins to `LOW` before setting the current one to `HIGH`?",,,,,,,,
+I861370,B06_en,en,logic,"The LED is super dim, I can barely see it blinking. Is my LED broken?","pinMode(LED_PIN, OUTPUT) is missing, so digitalWrite(HIGH) only enables the weak internal pull-up and the LED is very dim.","Add pinMode(LED_PIN, OUTPUT) in setup().","The code looks correct for blinking. The dimness suggests a wiring or component issue. Check your connections: is the resistor connected between the pin and the LED's anode, and is the cathode connected to ground? Also, verify the resistor value is appropriate for an LED. What happens if you try a different resistor value?",,,,,,,,
+I195800,B23_ar,ar,wiring,الشاشة التسلسلية تُظهر دائمًا 1023 والـ LED لا يضيء أبدًا، حتى في الظلام.,"The fixed 10k resistor from A0 to GND is missing, so there is no voltage divider and A0 sits near 5V.",Add the 10k resistor between A0 and GND.,"الخطأ في توصيل المقاومة (r1). يجب أن تكون المقاومة (10kΩ) مع حساس الضوء، لكنك استخدمت (220Ω). هذا يجعل القراءة دائماً 1023.
+فكر في: كيف يجب توصيل المقاومة (r1) مع حساس الضوء (ldr1) لتكوين ""مقسّم جهد"" صحيح؟ هل توصيلهما على التوالي مع مصدر الطاقة (5V) هو الحل؟",,,,,,,,
+I034574,B22_en,en,wiring,"Turning the knob does nothing, the LED is always at full brightness.","One outer leg of the potentiometer (pin2) is not connected to GND, so the wiper always sits at 5V and A0 reads ~1023.",Connect the potentiometer's other outer leg to GND.,"The LED is constantly on because the voltage from the potentiometer isn't changing. Check your wiring: is the 5V power connected to the correct pin on the potentiometer, and is the wiper connected to A0? Also, verify that the resistor is connected between the wiper and the LED, not between the 5V and the wiper.
+
+**Hint:** Think about how a potentiometer acts as a variable voltage divider. Where should the 5V and Ground be connected relative to the wiper to create a changing voltage at A0?",,,,,,,,
+I642539,B24_ar,ar,wiring,الـ LED مضاء دائمًا والزر لا يغيّر شيئًا، مع أن الكود يُترجم بدون أخطاء.,"The LED's resistor is connected to 5V instead of pin 8, so the LED is powered permanently and the program cannot control it.",Connect the LED's resistor to pin 8 instead of 5V.,الـ LED مضاء دائمًا لأن الكود يجعله يضيء عند قراءة `HIGH`، لكن الزر موصول بمقاومة سحب للأسفل، مما يعني أن القراءة تكون `LOW` عادةً. هل تفهم كيف يؤثر هذا على منطق `if` الخاص بك؟,,,,,,,,
+I688557,B06_en,en,logic,"The LED is super dim, I can barely see it blinking. Is my LED broken?","pinMode(LED_PIN, OUTPUT) is missing, so digitalWrite(HIGH) only enables the weak internal pull-up and the LED is very dim.","Add pinMode(LED_PIN, OUTPUT) in setup().","The LED isn't broken; it's just too dim because the pin isn't configured correctly. In Arduino, a pin must be set to OUTPUT before you can drive an LED on it.
+
+Look at your `setup()` function. It is currently empty. You need to add a line there to tell pin 8 to act as an output.
+
+**Hint:** What is the specific function call used in Arduino to set a pin to OUTPUT mode?",,,,,,,,
+I272688,B05_ar,ar,logic,الـ LED يبقى مضاءً طوال الوقت، حتى عندما لا ألمس الزر.,The condition uses assignment: if (state = HIGH) sets state to HIGH and is always true; it should compare with ==.,Use 'if (state == HIGH)'.,"المشكلة في سطر `if (state = HIGH)`. لاحظ أن علامة `=` تعطي قيمة، بينما `==` تقارن. هذا يجعل الشرط صحيحًا دائمًا.
+فكر: كيف يمكنك إصلاح هذا السطر لتقارن بين قيمة الزر وقيمة `HIGH`؟",,,,,,,,
+I499678,B17_ar,ar,wiring,الـ LED يضيء وينطفئ من تلقاء نفسه، أحيانًا عندما أقرّب يدي فقط من الأسلاك.,"The 10k pull-down resistor from pin 2 to GND is missing, so the input floats when the button is released.",Add the 10k resistor between pin 2 and GND (or use INPUT_PULLUP and rewire the button to GND).,المشكلة غالبًا في قراءة الإشارة غير المستقرة. بما أن الزر موصول بمقاومة سحب (pull-down)، فالإشارة تكون LOW عند عدم الضغط. هل تفهم لماذا قد يقرأ الـ Arduino قيمة غير متوقعة (مثل HIGH) عندما تقترب يدك من الأسلاك؟,,,,,,,,
+I072441,B14_ar,ar,pin_mismatch,الضغط على الزر لا يفعل شيئًا، والطنّان صامت.,The code sends the tone to pin 8 (BUZZER_PIN = 8) but the buzzer is wired to pin 9.,Set BUZZER_PIN to 9.,الرمز يبدو صحيحًا، لكن المشكلة في التوصيل. الزر متصل بـ `GND`، مما يعني أن القراءة تكون `HIGH` عند عدم الضغط و`LOW` عند الضغط. هل تأكدت من أن التوصيل بين الزر والرقاقة صحيح؟ تذكر أن `INPUT_PULLUP` تحتاج إلى توصيل طرف الزر بالرقاقة (غالبًا `3.3V` أو `5V`) وليس بالأرضية مباشرة. جرب تغيير التوصيل بين `button1.pin2` و `arduino1.gnd` مع `arduino1.pin2`.,,,,,,,,
+I094187,B14_en,en,pin_mismatch,"Pressing the button does nothing, the buzzer is silent.",The code sends the tone to pin 8 (BUZZER_PIN = 8) but the buzzer is wired to pin 9.,Set BUZZER_PIN to 9.,"The code logic looks correct for an `INPUT_PULLUP` button. However, your circuit connects `pin9` to the buzzer, while your code uses `BUZZER_PIN = 8`.
+
+Check your code: does the variable `BUZZER_PIN` match the physical pin you wired to the buzzer?",,,,,,,,
+I711693,B20_en,en,wiring,"When green is on, yellow is also on, and during the yellow phase everything is dark.",The yellow LED's resistor is wired to pin 8 (same as green) instead of pin 9 — a pin conflict.,Move the yellow LED's wire from pin 8 to pin 9.,"The issue is that `pin8` is connected to both the green and yellow LEDs, but your `setLights` function sets the same pin to different values in different states.
+
+Check your wiring: `arduino1.pin8` is connected to `rg` (green) and `ry` (yellow). Since `pin8` cannot be HIGH and LOW at the same time, explain why connecting two LEDs to the same pin causes this conflict.",,,,,,,,
+I794405,B27_en,en,timing,"When I cover the sensor the LED takes forever to react, sometimes it doesn't react at all.","The loop waits delay(20000) — 20 seconds — between readings, so changes in light are missed.",Use a short delay such as delay(200).,"The LED is connected to pin 8, but the circuit shows a 220Ω resistor (r1) between the pin and the LED. This resistor limits current, which is good, but the delay of 20 seconds might be making the reaction feel slow.
+
+However, the real issue is likely the wiring of the voltage divider. The photoresistor and the 10k resistor are connected to A0, but the order of connections determines how the voltage changes with light.
+
+Check your wiring: Is the photoresistor connected to 5V and the 10k resistor to GND, or is it reversed? Does the voltage at A0 actually drop when you cover the sensor?",,,,,,,,
+I136550,B13_en,en,pin_mismatch,The LED flickers randomly by itself and the button doesn't seem to do anything.,"The code reads pin 3 (BUTTON_PIN = 3) but the button is wired to pin 2; pin 3 is unconnected, so it floats and reads random values.",Set BUTTON_PIN to 2.,"The LED flickering suggests the button pin is reading noise instead of a stable signal. Since you have a 10k pull-down resistor, the pin should default to LOW when the button is open.
+
+Check your wiring: is the button connected between the pin and GND, or between the pin and 5V? Also, consider if you need to add a pull-up resistor if the button connects to 5V.
+
+What happens if you connect the button between the pin and 5V instead of GND?",,,,,,,,
+I919360,B13_ar,ar,pin_mismatch,الـ LED يومض عشوائيًا من تلقاء نفسه والزر لا يبدو أنه يفعل أي شيء.,"The code reads pin 3 (BUTTON_PIN = 3) but the button is wired to pin 2; pin 3 is unconnected, so it floats and reads random values.",Set BUTTON_PIN to 2.,"المشكلة واضحة في تقرير المحاكاة: ""pin 3"" (الزر) غير متصل بأي شيء في الدائرة، بينما الكود يحاول قراءته.
+فكر في التوصيلات: الزر موصول بالـ 5 فولت، لكن الكود يستخدم الـ Pin 3. هل قمت بتوصيل الزر بالـ Pin 3 كما هو مخطط في المهمة أم بالـ Pin 2؟",,,,,,,,
+I156814,B05_en,en,logic,"My LED stays on all the time, even when I don't touch the button.",The condition uses assignment: if (state = HIGH) sets state to HIGH and is always true; it should compare with ==.,Use 'if (state == HIGH)'.,"The LED is on because the code is treating the button as if it were already connected to ground, but your circuit connects the button to 5V.
+
+Check your `digitalRead` logic: you are using a single equals sign (`=`) instead of a comparison operator (`==`). This assigns the value to `state` instead of comparing it.
+
+Also, since your button is wired to 5V, the `digitalRead` will return HIGH when the button is pressed and LOW when released. Does this match your current wiring?",,,,,,,,
+I968235,B14_ar,ar,pin_mismatch,الضغط على الزر لا يفعل شيئًا، والطنّان صامت.,The code sends the tone to pin 8 (BUZZER_PIN = 8) but the buzzer is wired to pin 9.,Set BUZZER_PIN to 9.,أهلاً بك! المشكلة غالبًا في توصيل الزر. تذكر أن `INPUT_PULLUP` يجعل القراءة `HIGH` عندما يكون الزر مفكوكًا، و`LOW` فقط عند الضغط. هل وصل الطرف الآخر للزر إلى `GND` كما هو مطلوب؟ إذا كان التوصيل صحيحًا، جرب تغيير شرط `if` إلى `HIGH` لترى الفرق.,,,,,,,,
+I040518,B26_en,en,timing,"All three lights look like they're on at the same time, but a bit dim.","The delays are 3 ms and 1 ms instead of 3000 ms and 1000 ms; delay() takes milliseconds, so the lights switch too fast to see.",Use delay(3000) and delay(1000).,"The lights are flickering because the `delay(3)` and `delay(1)` are too short for the Arduino Uno's clock speed. This causes the LEDs to turn on and off faster than you can see, creating a dim, flickering effect instead of a steady light.
+
+Check your `delay()` values. How many milliseconds should you use to make the lights stay on for 3 seconds and 1 second respectively?",,,,,,,,
+I883383,B26_ar,ar,timing,الأضواء الثلاثة تبدو مضاءة في نفس الوقت، لكنها خافتة قليلًا.,"The delays are 3 ms and 1 ms instead of 3000 ms and 1000 ms; delay() takes milliseconds, so the lights switch too fast to see.",Use delay(3000) and delay(1000).,"أهلاً بك! يبدو أن المشكلة في دالة `setLights`. عندما تطلب من الدالة إضاءة الأخضر، هل تفكر في ما يجب فعله مع الأصفر والأحمر؟ تذكر أن ""ضوء واحد فقط"" يعني أن الأضواء الأخرى يجب أن تكون **مطفأة** تماماً.
+
+فكر في كيفية تغيير القيم المنطقية (HIGH أو LOW) للأضواء غير النشطة في كل مرة.",,,,,,,,
+I084146,B07_ar,ar,logic,الضوء الأصفر لا يضيء أبدًا، وبين الأخضر والأحمر لا يضيء أي شيء لمدة ثانية.,"Inside setLights(), the second line writes the yellow value to RED_PIN instead of YELLOW_PIN (copy-paste error), so pin 9 is never set HIGH.","Change digitalWrite(RED_PIN, y) to digitalWrite(YELLOW_PIN, y).","لاحظ أن الدالة `setLights` تستخدم `RED_PIN` مرتين، بينما يجب أن تستخدم `YELLOW_PIN` للإضاءة الصفراء. هذا الخطأ يمنع الضوء الأصفر من العمل.
+
+سؤال توجيهي: أين في الكود يجب أن نغير اسم `RED_PIN` إلى `YELLOW_PIN` في دالة `setLights`؟",,,,,,,,
+I941802,B10_ar,ar,logic,الـ LED يعمل لكن الشاشة التسلسلية فارغة تمامًا. لماذا لا أرى الأرقام؟,"Serial.begin(9600) is missing in setup(), so Serial.println() output never appears.",Add Serial.begin(9600) in setup().,"أهلاً بك! يبدو أن الكود صحيح، لكن المشكلة قد تكون في ""الطريق"" الذي تصل منه البيانات إلى الشاشة.
+
+فكر في هذا: هل قمت بـ `Serial.begin(9600)` في دالة `setup()`؟ تذكر أن الـ Serial Monitor يحتاج إلى ""تواصل"" مبدئي قبل أن يبدأ في استقبال الأرقام.
+
+جرب إضافة هذا السطر في `setup()` وشاهد ما يحدث. هل ترى الآن الأرقام؟",,,,,,,,
+I733293,B24_en,en,wiring,"My LED is always on and the button doesn't change anything, but my code compiles fine.","The LED's resistor is connected to 5V instead of pin 8, so the LED is powered permanently and the program cannot control it.",Connect the LED's resistor to pin 8 instead of 5V.,"The LED is powered directly from 5V, bypassing your Arduino pin. Check your wiring: `r1` connects to 5V, but where does `r1` connect to the LED's anode? Also, notice the simulator says ""nothing in the circuit is connected to pin 8."" Can you trace the wire from `arduino1.pin8` to see if it's actually linked to the LED?",,,,,,,,
+I967922,B15_ar,ar,pin_mismatch,نقلت الـ LED إلى الطرف 8 لترتيب الأسلاك والآن إما يضيء بالكامل أو ينطفئ، لا يوجد تدرّج.,"Pin 8 is not a PWM pin on the Arduino Uno; analogWrite on a non-PWM pin is only on/off (PWM pins are 3, 5, 6, 9, 10, 11).",Use a PWM pin (~) such as 9 for the LED.,"أهلاً بك! يبدو أن المشكلة في طريقة توصيل المقاومة (r1) مع الـ LED. حالياً، الـ LED متصل مباشرة بـ 5 فولت، مما يجعله يعمل دائماً بأقصى سطوع أو ينطفئ.
+
+فكر في هذا: كيف يجب أن تتصل المقاومة بين مصدر الطاقة (5V) والـ LED لكي تعمل كـ ""مقاوم"" للتحكم في التيار؟ هل يمكنك تغيير مكان توصيل r1 بين pin8 و 5V؟",,,,,,,,
+I869647,B12_ar,ar,pin_mismatch,الكود يبدو تمامًا مثل المثال لكن الـ LED لا يومض أبدًا.,The code uses pin 9 (LED_PIN = 9) but the LED circuit is wired to pin 8.,Set LED_PIN to 8 (or move the wire to pin 9).,"الكود صحيح من حيث المنطق، لكن المشكلة في التوصيل الفعلي. لاحظ أن الكود يستخدم البين 9، لكن التوصيل في الدائرة يستخدم البين 8.
+سؤالك: هل يمكنك تعديل كود التوصيل ليربط البين 8 في الـ Arduino بالـ LED، أو هل يجب تغيير رقم البين في الكود ليصبح 8؟",,,,,,,,
+I566860,B15_ar,ar,pin_mismatch,نقلت الـ LED إلى الطرف 8 لترتيب الأسلاك والآن إما يضيء بالكامل أو ينطفئ، لا يوجد تدرّج.,"Pin 8 is not a PWM pin on the Arduino Uno; analogWrite on a non-PWM pin is only on/off (PWM pins are 3, 5, 6, 9, 10, 11).",Use a PWM pin (~) such as 9 for the LED.,"أهلاً بك! يبدو أن المشكلة في إعدادات الـ LED. هل تذكر أن الـ `analogWrite` يعمل فقط على بعض الأطراف؟
+فكر في التحقق مما إذا كان الطرف 8 يدعم التحكم في السطوع التناظري أم لا، وإذا لم يكن كذلك، كيف يمكننا تغييره لطرف يدعم ذلك؟",,,,,,,,
+I716700,B07_en,en,logic,"The yellow light never turns on, and between green and red nothing is lit for a second.","Inside setLights(), the second line writes the yellow value to RED_PIN instead of YELLOW_PIN (copy-paste error), so pin 9 is never set HIGH.","Change digitalWrite(RED_PIN, y) to digitalWrite(YELLOW_PIN, y).","The yellow light isn't turning on because the `setLights` function assigns the wrong variable to the wrong pin. Notice that `YELLOW_PIN` is set to `y`, but `RED_PIN` is set to `y` instead of `r`.
+
+Check the arguments passed to `setLights` inside the function. Which line is causing the yellow pin to receive the red signal?",,,,,,,,
+I410303,B04_ar,ar,compile,خطأ: expected '}' at end of input. ماذا يعني ذلك؟,The closing brace of loop() is missing at the end of the sketch.,Add '}' at the end of loop().,"هذا الخط يعني أن الكود لم يكتمل بشكل صحيح، وغالبًا ما يكون بسبب وجود قوس فتح `(` أو قوس فتح `[` لم يقم بإغلاقه بـ `)` أو `]` في المكان الصحيح.
+
+فحص الكود مرة أخرى، هل قمت بإغلاق جميع الأقواس التي بدأت في دالة `loop`؟ تذكر أن كل قوس فتح يجب أن يكون له قوس إغلاق.",,,,,,,,
+I878565,B02_ar,ar,compile,الكود لا يُرفع، ويقول إن شيئًا ما غير معرَّف (not declared). لقد نسخته من الدرس!,digitalWrite is misspelled as 'digitalwrite' (lower-case w); Arduino function names are case-sensitive.,Write digitalWrite with a capital W.,"أهلاً بك! المشكلة غالبًا في كتابة اسم الدالة. في الكود، استخدمت كلمة `digitalwrite`، لكن الاسم الصحيح في Arduino هو `digitalWrite` (مع حرف كبير 'W').
+
+تحقق من هذا الخطأ في السطر الذي تضيء فيه الـ LED. هل يمكنك تصحيحه وتجربة رفع الكود مرة أخرى؟",,,,,,,,
+I739543,B18_en,en,wiring,"I checked my code a hundred times, it's the same as the teacher's, but the LED never lights.",The LED is inserted backwards: its cathode is on the resistor/pin side and its anode goes to GND.,"Turn the LED around (long leg/anode towards the resistor and pin 8, short leg to GND).","Your code logic looks correct for blinking. The issue likely lies in the circuit connections.
+
+Check the wiring: the LED's Anode (long leg) should connect to the pin, and the Cathode (short leg) to ground via the resistor. Currently, your diagram shows the Anode connected to Ground.
+
+**Question:** If you swap the connections so the Anode goes to pin 8 and the Cathode goes to ground through the resistor, will the LED light up?",,,,,,,,
+I550055,B12_en,en,pin_mismatch,My code looks exactly like the example but the LED doesn't blink at all.,The code uses pin 9 (LED_PIN = 9) but the LED circuit is wired to pin 8.,Set LED_PIN to 8 (or move the wire to pin 9).,"Your code logic is correct for blinking. However, the LED is connected to pin 8 in your circuit, while your code tries to control pin 9.
+
+Check the wiring diagram again: does the wire from the Arduino go to pin 8 or pin 9? Also, verify that pin 8 is actually configured as an output in your `setup()` function.",,,,,,,,
+I289023,B20_ar,ar,wiring,عندما يضيء الأخضر يضيء الأصفر أيضًا، وفي مرحلة الأصفر يكون كل شيء مطفأً.,The yellow LED's resistor is wired to pin 8 (same as green) instead of pin 9 — a pin conflict.,Move the yellow LED's wire from pin 8 to pin 9.,"أهلاً بك! يبدو أن المشكلة في دالة `setLights`. عندما تطلب من الدالة إضاءة الأخضر، فإنها تقوم بتفعيل جميع المصابيح في آن واحد.
+فكر في كيفية تغيير الكود بحيث تطفئ المصابيح الأخرى قبل إضاءة الأخضر. كيف يمكنك تعديل دالة `setLights` لتعمل بشكل صحيح؟",,,,,,,,
+I547136,B08_ar,ar,logic,عندما أدير المقبض يزداد سطوع الـ LED ثم يصبح فجأة مظلمًا ثم يضيء مرة أخرى. ليس تدريجيًا.,map() outputs 0–1023 but analogWrite accepts only 0–255; values above 255 wrap around.,"Use map(value, 0, 1023, 0, 255).","المشكلة تكمن في أن `analogWrite` لا يقبل قيمًا أكبر من 255، بينما قيم المقاومة تتراوح حتى 1023. هذا يجعل الـ LED يتوهج ثم ينطفئ فجأة عند تجاوز الحد.
+
+فكر في دالة `map` التي تستخدمها: هل يمكنك تعديلها لتحويل القيم من 0 إلى 1023 إلى قيم بين 0 و 255 فقط؟",,,,,,,,

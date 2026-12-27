@@ -1,0 +1,23 @@
+{
+ "id": "p1_blink",
+ "title": "Blinking LED",
+ "level": 1,
+ "task_en": "Make the LED blink: ON for 1 second, then OFF for 1 second, forever.",
+ "task_ar": "اجعل الـ LED يومض: يضيء لمدة ثانية واحدة ثم ينطفئ لمدة ثانية واحدة، بشكل متكرر.",
+ "concepts": [
+  "program structure",
+  "digital output",
+  "timing"
+ ],
+ "scenario": {
+  "duration_ms": 6000
+ },
+ "tests": [
+  {
+   "type": "blink",
+   "led": "led1",
+   "on_ms": 1000,
+   "off_ms": 1000
+  }
+ ]
+}

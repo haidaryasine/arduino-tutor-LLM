@@ -1,0 +1,43 @@
+{
+ "id": "p6_night_light",
+ "title": "Light-sensor night light",
+ "level": 3,
+ "task_en": "Read the light sensor (photoresistor with a 10k resistor as a voltage divider on A0), print the reading to the Serial Monitor, and turn the LED on when it is dark (reading below 500).",
+ "task_ar": "اقرأ حساس الضوء (مقاومة ضوئية مع مقاومة 10k كمقسّم جهد على A0)، واطبع القراءة على الشاشة التسلسلية (Serial Monitor)، وشغّل الـ LED عندما يكون المكان مظلمًا (القراءة أقل من 500).",
+ "concepts": [
+  "analog input",
+  "Serial",
+  "conditions",
+  "thresholds"
+ ],
+ "scenario": {
+  "duration_ms": 6000,
+  "light": {
+   "ldr1": [
+    [
+     0,
+     "bright"
+    ],
+    [
+     2000,
+     "dark"
+    ],
+    [
+     4000,
+     "bright"
+    ]
+   ]
+  }
+ },
+ "tests": [
+  {
+   "type": "threshold",
+   "led": "led1",
+   "sensor": "ldr1",
+   "on_when": "dark"
+  },
+  {
+   "type": "serial"
+  }
+ ]
+}

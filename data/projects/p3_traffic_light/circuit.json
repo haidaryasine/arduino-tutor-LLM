@@ -1,0 +1,88 @@
+{
+ "components": [
+  {
+   "id": "arduino1",
+   "type": "Arduino Uno"
+  },
+  {
+   "id": "rg",
+   "type": "Resistor",
+   "properties": {
+    "ohms": 220
+   }
+  },
+  {
+   "id": "ledG",
+   "type": "LED",
+   "properties": {
+    "color": "green"
+   }
+  },
+  {
+   "id": "ry",
+   "type": "Resistor",
+   "properties": {
+    "ohms": 220
+   }
+  },
+  {
+   "id": "ledY",
+   "type": "LED",
+   "properties": {
+    "color": "yellow"
+   }
+  },
+  {
+   "id": "rr",
+   "type": "Resistor",
+   "properties": {
+    "ohms": 220
+   }
+  },
+  {
+   "id": "ledR",
+   "type": "LED",
+   "properties": {
+    "color": "red"
+   }
+  }
+ ],
+ "connections": [
+  [
+   "arduino1.pin8",
+   "rg.pin1"
+  ],
+  [
+   "rg.pin2",
+   "ledG.anode"
+  ],
+  [
+   "ledG.cathode",
+   "arduino1.gnd"
+  ],
+  [
+   "arduino1.pin9",
+   "ry.pin1"
+  ],
+  [
+   "ry.pin2",
+   "ledY.anode"
+  ],
+  [
+   "ledY.cathode",
+   "arduino1.gnd"
+  ],
+  [
+   "arduino1.pin10",
+   "rr.pin1"
+  ],
+  [
+   "rr.pin2",
+   "ledR.anode"
+  ],
+  [
+   "ledR.cathode",
+   "arduino1.gnd"
+  ]
+ ]
+}

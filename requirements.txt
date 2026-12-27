@@ -1,0 +1,15 @@
+# core (simulator, dataset, statistics) — also needs a C++ compiler (g++)
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+# language models (notebooks 02-04; GPU recommended)
+torch
+transformers>=4.44
+accelerate
+bitsandbytes
+peft>=0.12
+packaging
+# optional: API reference model / LLM judge / teacher
+openai>=1.40

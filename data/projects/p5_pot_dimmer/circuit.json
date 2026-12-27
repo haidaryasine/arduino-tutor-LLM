@@ -1,0 +1,55 @@
+{
+ "components": [
+  {
+   "id": "arduino1",
+   "type": "Arduino Uno"
+  },
+  {
+   "id": "pot1",
+   "type": "Potentiometer",
+   "properties": {
+    "ohms": 10000
+   }
+  },
+  {
+   "id": "r1",
+   "type": "Resistor",
+   "properties": {
+    "ohms": 220
+   }
+  },
+  {
+   "id": "led1",
+   "type": "LED",
+   "properties": {
+    "color": "blue"
+   }
+  }
+ ],
+ "connections": [
+  [
+   "arduino1.5v",
+   "pot1.pin1"
+  ],
+  [
+   "pot1.wiper",
+   "arduino1.a0"
+  ],
+  [
+   "pot1.pin2",
+   "arduino1.gnd"
+  ],
+  [
+   "arduino1.pin9",
+   "r1.pin1"
+  ],
+  [
+   "r1.pin2",
+   "led1.anode"
+  ],
+  [
+   "led1.cathode",
+   "arduino1.gnd"
+  ]
+ ]
+}

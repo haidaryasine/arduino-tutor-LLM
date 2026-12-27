@@ -1,0 +1,46 @@
+{
+ "id": "p5_pot_dimmer",
+ "title": "Potentiometer LED dimmer",
+ "level": 3,
+ "task_en": "Use the potentiometer on A0 to control the LED brightness smoothly: knob at minimum = LED off, knob at maximum = full brightness.",
+ "task_ar": "استخدم مقاومة متغيرة (potentiometer) على A0 للتحكم بسطوع الـ LED بشكل تدريجي: عند أدنى وضع ينطفئ الـ LED، وعند أعلى وضع يضيء بأقصى سطوع.",
+ "concepts": [
+  "analog input",
+  "map()",
+  "PWM output"
+ ],
+ "scenario": {
+  "duration_ms": 7500,
+  "pots": {
+   "pot1": [
+    [
+     0,
+     0.0
+    ],
+    [
+     1500,
+     0.25
+    ],
+    [
+     3000,
+     0.5
+    ],
+    [
+     4500,
+     0.75
+    ],
+    [
+     6000,
+     1.0
+    ]
+   ]
+  }
+ },
+ "tests": [
+  {
+   "type": "pwm_follow",
+   "led": "led1",
+   "pot": "pot1"
+  }
+ ]
+}

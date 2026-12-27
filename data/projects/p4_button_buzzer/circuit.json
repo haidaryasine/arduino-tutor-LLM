@@ -1,0 +1,34 @@
+{
+ "components": [
+  {
+   "id": "arduino1",
+   "type": "Arduino Uno"
+  },
+  {
+   "id": "button1",
+   "type": "Button"
+  },
+  {
+   "id": "buzzer1",
+   "type": "Buzzer"
+  }
+ ],
+ "connections": [
+  [
+   "arduino1.pin2",
+   "button1.pin1"
+  ],
+  [
+   "button1.pin2",
+   "arduino1.gnd"
+  ],
+  [
+   "arduino1.pin9",
+   "buzzer1.pos"
+  ],
+  [
+   "buzzer1.neg",
+   "arduino1.gnd"
+  ]
+ ]
+}

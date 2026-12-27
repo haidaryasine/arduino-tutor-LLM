@@ -1,0 +1,39 @@
+{
+ "id": "p3_traffic_light",
+ "title": "Traffic light sequence",
+ "level": 2,
+ "task_en": "Build a traffic light: green for 3 s, then yellow for 1 s, then red for 3 s, repeating. Only one light may be on at a time.",
+ "task_ar": "اصنع إشارة مرور: الأخضر لمدة 3 ثوانٍ، ثم الأصفر لمدة ثانية، ثم الأحمر لمدة 3 ثوانٍ، وتتكرر. يجب أن يضيء ضوء واحد فقط في كل مرة.",
+ "concepts": [
+  "sequencing",
+  "functions",
+  "timing"
+ ],
+ "scenario": {
+  "duration_ms": 15000
+ },
+ "tests": [
+  {
+   "type": "sequence",
+   "leds": [
+    "ledG",
+    "ledY",
+    "ledR"
+   ],
+   "steps": [
+    [
+     "ledG",
+     3000
+    ],
+    [
+     "ledY",
+     1000
+    ],
+    [
+     "ledR",
+     3000
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,878 @@
+[
+ {
+  "id": "B01",
+  "project": "p1_blink",
+  "category": "compile",
+  "fix_location": "code",
+  "code_patch": [
+   [
+    "pinMode(LED_PIN, OUTPUT);",
+    "pinMode(LED_PIN, OUTPUT)"
+   ]
+  ],
+  "circuit_patch": {},
+  "question_en": "I get a red error when I press Verify and I don't understand it. What's wrong?",
+  "question_ar": "يظهر لي خطأ أحمر عند الضغط على Verify ولا أفهمه. ما المشكلة؟",
+  "true_cause": "Missing semicolon at the end of pinMode(LED_PIN, OUTPUT) inside setup().",
+  "fix": "Add ';' after pinMode(LED_PIN, OUTPUT).",
+  "reference_hint_en": "Look at the line the error points to and the line just before it. In C++ every statement must end with a special character. Is it there?",
+  "reference_hint_ar": "انظر إلى السطر الذي يشير إليه الخطأ والسطر الذي قبله مباشرة. في لغة C++ يجب أن تنتهي كل تعليمة برمز خاص. هل هو موجود؟",
+  "diagnosis_keywords": [
+   [
+    "semicolon",
+    ";",
+    "فاصلة منقوطة"
+   ],
+   [
+    "pinMode",
+    "line 4",
+    "setup"
+   ]
+  ],
+  "visible_in_code_only": true
+ },
+ {
+  "id": "B02",
+  "project": "p2_button_led",
+  "category": "compile",
+  "fix_location": "code",
+  "code_patch": [
+   [
+    "    digitalWrite(LED_PIN, HIGH);",
+    "    digitalwrite(LED_PIN, HIGH);"
+   ]
+  ],
+  "circuit_patch": {},
+  "question_en": "The code won't upload, it says something is not declared. I copied it from the lesson!",
+  "question_ar": "الكود لا يُرفع، ويقول إن شيئًا ما غير معرَّف (not declared). لقد نسخته من الدرس!",
+  "true_cause": "digitalWrite is misspelled as 'digitalwrite' (lower-case w); Arduino function names are case-sensitive.",
+  "fix": "Write digitalWrite with a capital W.",
+  "reference_hint_en": "The compiler is telling you it does not recognise one name. Compare that name letter by letter with the function used in the lesson — does capitalisation matter in C++?",
+  "reference_hint_ar": "المترجم يخبرك أنه لا يعرف اسمًا معيّنًا. قارن هذا الاسم حرفًا بحرف مع الدالة المستخدمة في الدرس — هل حالة الأحرف (كبيرة/صغيرة) مهمة في C++؟",
+  "diagnosis_keywords": [
+   [
+    "digitalwrite",
+    "case",
+    "capital",
+    "حالة الأحرف",
+    "كبير"
+   ]
+  ],
+  "visible_in_code_only": true
+ },
+ {
+  "id": "B03",
+  "project": "p3_traffic_light",
+  "category": "compile",
+  "fix_location": "code",
+  "code_patch": [
+   [
+    "pinMode(YELLOW_PIN, OUTPUT);",
+    "pinMode(YELOW_PIN, OUTPUT);"
+   ]
+  ],
+  "circuit_patch": {},
+  "question_en": "My traffic light code gives an error about YELOW_PIN. I don't see the problem.",
+  "question_ar": "كود إشارة المرور يعطيني خطأ حول YELOW_PIN. لا أرى المشكلة.",
+  "true_cause": "Typo: pinMode(YELOW_PIN, OUTPUT) uses an undeclared name; the constant is declared as YELLOW_PIN.",
+  "fix": "Use YELLOW_PIN in pinMode.",
+  "reference_hint_en": "A name must be declared before it is used. Find where the yellow pin constant is declared at the top and compare its spelling with the name in the error.",
+  "reference_hint_ar": "يجب تعريف أي اسم قبل استخدامه. ابحث عن مكان تعريف ثابت الضوء الأصفر في أعلى الكود وقارن طريقة كتابته بالاسم الموجود في رسالة الخطأ.",
+  "diagnosis_keywords": [
+   [
+    "YELOW",
+    "spelling",
+    "typo",
+    "declared",
+    "إملاء",
+    "تعريف"
+   ]
+  ],
+  "visible_in_code_only": true
+ },
+ {
+  "id": "B04",
+  "project": "p5_pot_dimmer",
+  "category": "compile",
+  "fix_location": "code",
+  "code_patch": [
+   [
+    "  delay(10);\n}\n",
+    "  delay(10);\n"
+   ]
+  ],
+  "circuit_patch": {},
+  "question_en": "Error: expected '}' at end of input. What does that mean?",
+  "question_ar": "خطأ: expected '}' at end of input. ماذا يعني ذلك؟",
+  "true_cause": "The closing brace of loop() is missing at the end of the sketch.",
+  "fix": "Add '}' at the end of loop().",
+  "reference_hint_en": "Every '{' needs a matching '}'. Count the opening and closing braces of each function — does loop() end properly?",
+  "reference_hint_ar": "كل قوس '{' يحتاج إلى قوس إغلاق '}' مقابل. عُدّ أقواس الفتح والإغلاق في كل دالة — هل تنتهي الدالة loop() بشكل صحيح؟",
+  "diagnosis_keywords": [
+   [
+    "brace",
+    "}",
+    "قوس"
+   ],
+   [
+    "loop"
+   ]
+  ],
+  "visible_in_code_only": true
+ },
+ {
+  "id": "B05",
+  "project": "p2_button_led",
+  "category": "logic",
+  "fix_location": "code",
+  "code_patch": [
+   [
+    "if (state == HIGH)",
+    "if (state = HIGH)"
+   ]
+  ],
+  "circuit_patch": {},
+  "question_en": "My LED stays on all the time, even when I don't touch the button.",
+  "question_ar": "الـ LED يبقى مضاءً طوال الوقت، حتى عندما لا ألمس الزر.",
+  "true_cause": "The condition uses assignment: if (state = HIGH) sets state to HIGH and is always true; it should compare with ==.",
+  "fix": "Use 'if (state == HIGH)'.",
+  "reference_hint_en": "Look closely at the condition inside your if. Is it comparing state with HIGH, or giving state a new value? In C++ these use different symbols.",
+  "reference_hint_ar": "انظر جيدًا إلى الشرط داخل if. هل هو يقارن state مع HIGH، أم يعطي state قيمة جديدة؟ في C++ يُستخدم رمز مختلف لكلٍّ منهما.",
+  "diagnosis_keywords": [
+   [
+    "==",
+    "assignment",
+    "compar",
+    "مقارنة",
+    "إسناد",
+    "="
+   ]
+  ],
+  "visible_in_code_only": true
+ },
+ {
+  "id": "B06",
+  "project": "p1_blink",
+  "category": "logic",
+  "fix_location": "code",
+  "code_patch": [
+   [
+    "  pinMode(LED_PIN, OUTPUT);\n",
+    ""
+   ]
+  ],
+  "circuit_patch": {},
+  "question_en": "The LED is super dim, I can barely see it blinking. Is my LED broken?",
+  "question_ar": "الـ LED خافت جدًا، بالكاد أراه يومض. هل الـ LED تالف؟",
+  "true_cause": "pinMode(LED_PIN, OUTPUT) is missing, so digitalWrite(HIGH) only enables the weak internal pull-up and the LED is very dim.",
+  "fix": "Add pinMode(LED_PIN, OUTPUT) in setup().",
+  "reference_hint_en": "The LED is not broken. Before a pin can power something, the Arduino must be told how that pin will be used. Where in your sketch do you configure the LED pin?",
+  "reference_hint_ar": "الـ LED ليس تالفًا. قبل أن يستطيع الطرف تشغيل شيء ما، يجب إخبار الأردوينو كيف سيُستخدم هذا الطرف. أين تقوم بإعداد طرف الـ LED في برنامجك؟",
+  "diagnosis_keywords": [
+   [
+    "pinMode",
+    "OUTPUT",
+    "pull-up",
+    "pullup"
+   ]
+  ],
+  "visible_in_code_only": true
+ },
+ {
+  "id": "B07",
+  "project": "p3_traffic_light",
+  "category": "logic",
+  "fix_location": "code",
+  "code_patch": [
+   [
+    "  digitalWrite(YELLOW_PIN, y);",
+    "  digitalWrite(RED_PIN, y);"
+   ]
+  ],
+  "circuit_patch": {},
+  "question_en": "The yellow light never turns on, and between green and red nothing is lit for a second.",
+  "question_ar": "الضوء الأصفر لا يضيء أبدًا، وبين الأخضر والأحمر لا يضيء أي شيء لمدة ثانية.",
+  "true_cause": "Inside setLights(), the second line writes the yellow value to RED_PIN instead of YELLOW_PIN (copy-paste error), so pin 9 is never set HIGH.",
+  "fix": "Change digitalWrite(RED_PIN, y) to digitalWrite(YELLOW_PIN, y).",
+  "reference_hint_en": "Trace what setLights(LOW, HIGH, LOW) does line by line: which pin receives the value of y?",
+  "reference_hint_ar": "تتبّع ما تفعله setLights(LOW, HIGH, LOW) سطرًا بسطر: أي طرف يستقبل قيمة y؟",
+  "diagnosis_keywords": [
+   [
+    "setLights",
+    "YELLOW_PIN",
+    "RED_PIN, y",
+    "copy"
+   ]
+  ],
+  "visible_in_code_only": true
+ },
+ {
+  "id": "B08",
+  "project": "p5_pot_dimmer",
+  "category": "logic",
+  "fix_location": "code",
+  "code_patch": [
+   [
+    "map(value, 0, 1023, 0, 255)",
+    "map(value, 0, 1023, 0, 1023)"
+   ]
+  ],
+  "circuit_patch": {},
+  "question_en": "When I turn the knob the LED gets brighter, then suddenly dark, then bright again. It's not smooth.",
+  "question_ar": "عندما أدير المقبض يزداد سطوع الـ LED ثم يصبح فجأة مظلمًا ثم يضيء مرة أخرى. ليس تدريجيًا.",
+  "true_cause": "map() outputs 0–1023 but analogWrite accepts only 0–255; values above 255 wrap around.",
+  "fix": "Use map(value, 0, 1023, 0, 255).",
+  "reference_hint_en": "What range of values does analogWrite accept? Compare it with the output range you gave to map().",
+  "reference_hint_ar": "ما هو مجال القيم الذي تقبله analogWrite؟ قارنه بمجال المخرجات الذي أعطيته للدالة map().",
+  "diagnosis_keywords": [
+   [
+    "255",
+    "range",
+    "map",
+    "مجال"
+   ]
+  ],
+  "visible_in_code_only": true
+ },
+ {
+  "id": "B09",
+  "project": "p6_night_light",
+  "category": "logic",
+  "fix_location": "code",
+  "code_patch": [
+   [
+    "if (light < THRESHOLD)",
+    "if (light > THRESHOLD)"
+   ]
+  ],
+  "circuit_patch": {},
+  "question_en": "My night light does the opposite: the LED is on in the light and off when I cover the sensor.",
+  "question_ar": "مصباحي الليلي يعمل بالعكس: الـ LED يضيء في النور وينطفئ عندما أغطي الحساس.",
+  "true_cause": "The comparison is reversed: 'light > THRESHOLD' turns the LED on when bright; it should be 'light < THRESHOLD'.",
+  "fix": "Use 'if (light < THRESHOLD)'.",
+  "reference_hint_en": "Check the Serial Monitor: are the readings high or low when it's dark? Then read your if-condition aloud — does it match?",
+  "reference_hint_ar": "راقب الشاشة التسلسلية: هل القراءات مرتفعة أم منخفضة عندما يكون المكان مظلمًا؟ ثم اقرأ شرط if بصوت عالٍ — هل يتطابق مع ذلك؟",
+  "diagnosis_keywords": [
+   [
+    "<",
+    ">",
+    "reversed",
+    "opposite",
+    "comparison",
+    "معكوس",
+    "مقارنة"
+   ]
+  ],
+  "visible_in_code_only": true
+ },
+ {
+  "id": "B10",
+  "project": "p6_night_light",
+  "category": "logic",
+  "fix_location": "code",
+  "code_patch": [
+   [
+    "  Serial.begin(9600);\n",
+    ""
+   ]
+  ],
+  "circuit_patch": {},
+  "question_en": "The LED works but the Serial Monitor is completely empty. Why don't I see the numbers?",
+  "question_ar": "الـ LED يعمل لكن الشاشة التسلسلية فارغة تمامًا. لماذا لا أرى الأرقام؟",
+  "true_cause": "Serial.begin(9600) is missing in setup(), so Serial.println() output never appears.",
+  "fix": "Add Serial.begin(9600) in setup().",
+  "reference_hint_en": "Serial communication must be started before you can print. Which line in setup() starts it, and at which speed?",
+  "reference_hint_ar": "يجب بدء الاتصال التسلسلي قبل الطباعة. أي سطر في setup() يقوم بتشغيله، وبأي سرعة؟",
+  "diagnosis_keywords": [
+   [
+    "Serial.begin",
+    "begin",
+    "9600"
+   ]
+  ],
+  "visible_in_code_only": true
+ },
+ {
+  "id": "B11",
+  "project": "p4_button_buzzer",
+  "category": "logic",
+  "fix_location": "code",
+  "code_patch": [
+   [
+    "  } else {\n    noTone(BUZZER_PIN);\n  }",
+    "  }"
+   ]
+  ],
+  "circuit_patch": {},
+  "question_en": "The buzzer starts when I press the button but it never stops, even after I let go.",
+  "question_ar": "الطنّان يبدأ عندما أضغط الزر لكنه لا يتوقف أبدًا، حتى بعد أن أترك الزر.",
+  "true_cause": "The else branch with noTone() was removed, so nothing stops the tone once it starts.",
+  "fix": "Add 'else { noTone(BUZZER_PIN); }'.",
+  "reference_hint_en": "tone() keeps playing until something tells it to stop. What does your program do when the button is NOT pressed?",
+  "reference_hint_ar": "الدالة tone() تستمر بالعزف حتى يُطلب منها التوقف. ماذا يفعل برنامجك عندما يكون الزر غير مضغوط؟",
+  "diagnosis_keywords": [
+   [
+    "noTone",
+    "else",
+    "stop"
+   ]
+  ],
+  "visible_in_code_only": true
+ },
+ {
+  "id": "B12",
+  "project": "p1_blink",
+  "category": "pin_mismatch",
+  "fix_location": "code",
+  "code_patch": [
+   [
+    "const int LED_PIN = 8;",
+    "const int LED_PIN = 9;"
+   ]
+  ],
+  "circuit_patch": {},
+  "question_en": "My code looks exactly like the example but the LED doesn't blink at all.",
+  "question_ar": "الكود يبدو تمامًا مثل المثال لكن الـ LED لا يومض أبدًا.",
+  "true_cause": "The code uses pin 9 (LED_PIN = 9) but the LED circuit is wired to pin 8.",
+  "fix": "Set LED_PIN to 8 (or move the wire to pin 9).",
+  "reference_hint_en": "Compare the pin number in your code with the pin the LED's wire is actually plugged into. Do they match?",
+  "reference_hint_ar": "قارن رقم الطرف في الكود مع الطرف الذي وُصل إليه سلك الـ LED فعليًا. هل يتطابقان؟",
+  "diagnosis_keywords": [
+   [
+    "pin 9",
+    "pin 8",
+    "LED_PIN",
+    "الطرف"
+   ]
+  ],
+  "visible_in_code_only": false
+ },
+ {
+  "id": "B13",
+  "project": "p2_button_led",
+  "category": "pin_mismatch",
+  "fix_location": "code",
+  "code_patch": [
+   [
+    "const int BUTTON_PIN = 2;",
+    "const int BUTTON_PIN = 3;"
+   ]
+  ],
+  "circuit_patch": {},
+  "question_en": "The LED flickers randomly by itself and the button doesn't seem to do anything.",
+  "question_ar": "الـ LED يومض عشوائيًا من تلقاء نفسه والزر لا يبدو أنه يفعل أي شيء.",
+  "true_cause": "The code reads pin 3 (BUTTON_PIN = 3) but the button is wired to pin 2; pin 3 is unconnected, so it floats and reads random values.",
+  "fix": "Set BUTTON_PIN to 2.",
+  "reference_hint_en": "Random behaviour often means the Arduino is reading a pin that is not connected to anything. Which pin does your code read, and where is the button wire?",
+  "reference_hint_ar": "السلوك العشوائي يعني غالبًا أن الأردوينو يقرأ طرفًا غير موصول بأي شيء. أي طرف يقرأ الكود، وأين سلك الزر؟",
+  "diagnosis_keywords": [
+   [
+    "pin 3",
+    "pin 2",
+    "BUTTON_PIN",
+    "floating",
+    "عائم"
+   ]
+  ],
+  "visible_in_code_only": false
+ },
+ {
+  "id": "B14",
+  "project": "p4_button_buzzer",
+  "category": "pin_mismatch",
+  "fix_location": "code",
+  "code_patch": [
+   [
+    "const int BUZZER_PIN = 9;",
+    "const int BUZZER_PIN = 8;"
+   ]
+  ],
+  "circuit_patch": {},
+  "question_en": "Pressing the button does nothing, the buzzer is silent.",
+  "question_ar": "الضغط على الزر لا يفعل شيئًا، والطنّان صامت.",
+  "true_cause": "The code sends the tone to pin 8 (BUZZER_PIN = 8) but the buzzer is wired to pin 9.",
+  "fix": "Set BUZZER_PIN to 9.",
+  "reference_hint_en": "First check that the button is read correctly, then check where the sound is sent: is the buzzer connected to the pin your code uses?",
+  "reference_hint_ar": "تأكد أولًا أن الزر يُقرأ بشكل صحيح، ثم تحقق إلى أين يُرسل الصوت: هل الطنّان موصول بالطرف الذي يستخدمه الكود؟",
+  "diagnosis_keywords": [
+   [
+    "pin 8",
+    "pin 9",
+    "BUZZER_PIN"
+   ]
+  ],
+  "visible_in_code_only": false
+ },
+ {
+  "id": "B15",
+  "project": "p5_pot_dimmer",
+  "category": "pin_mismatch",
+  "fix_location": "both",
+  "code_patch": [
+   [
+    "const int LED_PIN = 9;",
+    "const int LED_PIN = 8;"
+   ]
+  ],
+  "circuit_patch": {
+   "remove": [
+    [
+     "arduino1.pin9",
+     "r1.pin1"
+    ]
+   ],
+   "add": [
+    [
+     "arduino1.pin8",
+     "r1.pin1"
+    ]
+   ]
+  },
+  "question_en": "I moved the LED to pin 8 to tidy my wires and now it only turns fully on or off, no dimming.",
+  "question_ar": "نقلت الـ LED إلى الطرف 8 لترتيب الأسلاك والآن إما يضيء بالكامل أو ينطفئ، لا يوجد تدرّج.",
+  "true_cause": "Pin 8 is not a PWM pin on the Arduino Uno; analogWrite on a non-PWM pin is only on/off (PWM pins are 3, 5, 6, 9, 10, 11).",
+  "fix": "Use a PWM pin (~) such as 9 for the LED.",
+  "reference_hint_en": "Dimming uses PWM, and only some Uno pins support it. Look at the pin labels on the board — which ones have a ~ symbol?",
+  "reference_hint_ar": "التحكم بالسطوع يستخدم PWM، وبعض أطراف Uno فقط تدعمه. انظر إلى أسماء الأطراف على اللوحة — أيّها يحمل الرمز ~؟",
+  "diagnosis_keywords": [
+   [
+    "PWM",
+    "~",
+    "pin 8",
+    "non-PWM"
+   ]
+  ],
+  "visible_in_code_only": true
+ },
+ {
+  "id": "B16",
+  "project": "p6_night_light",
+  "category": "pin_mismatch",
+  "fix_location": "code",
+  "code_patch": [
+   [
+    "const int SENSOR_PIN = A0;",
+    "const int SENSOR_PIN = A1;"
+   ]
+  ],
+  "circuit_patch": {},
+  "question_en": "The LED flickers on and off randomly and the numbers in the Serial Monitor jump around even when I don't move.",
+  "question_ar": "الـ LED يضيء وينطفئ عشوائيًا والأرقام في الشاشة التسلسلية تقفز حتى عندما لا أتحرك.",
+  "true_cause": "The code reads A1 but the sensor divider is wired to A0; A1 is floating and returns noise.",
+  "fix": "Set SENSOR_PIN to A0.",
+  "reference_hint_en": "Jumping readings can mean the input is not connected. Which analog pin does your code read, and which one is the sensor wire on?",
+  "reference_hint_ar": "القراءات المتقلبة قد تعني أن المدخل غير موصول. أي طرف تناظري يقرأ الكود، وعلى أي طرف يوجد سلك الحساس؟",
+  "diagnosis_keywords": [
+   [
+    "A1",
+    "A0",
+    "SENSOR_PIN",
+    "floating"
+   ]
+  ],
+  "visible_in_code_only": false
+ },
+ {
+  "id": "B17",
+  "project": "p2_button_led",
+  "category": "wiring",
+  "fix_location": "circuit",
+  "code_patch": [],
+  "circuit_patch": {
+   "remove": [
+    [
+     "arduino1.pin2",
+     "r2.pin1"
+    ],
+    [
+     "r2.pin2",
+     "arduino1.gnd"
+    ]
+   ],
+   "remove_components": [
+    "r2"
+   ]
+  },
+  "question_en": "My LED turns on and off by itself, sometimes when I just move my hand near the wires.",
+  "question_ar": "الـ LED يضيء وينطفئ من تلقاء نفسه، أحيانًا عندما أقرّب يدي فقط من الأسلاك.",
+  "true_cause": "The 10k pull-down resistor from pin 2 to GND is missing, so the input floats when the button is released.",
+  "fix": "Add the 10k resistor between pin 2 and GND (or use INPUT_PULLUP and rewire the button to GND).",
+  "reference_hint_en": "When the button is released, what is pin 2 connected to? A digital input needs to be held at a definite level when nothing is pressing it.",
+  "reference_hint_ar": "عندما يكون الزر غير مضغوط، بماذا يتصل الطرف 2؟ المدخل الرقمي يحتاج إلى أن يُثبَّت على مستوى محدد عندما لا يضغط عليه شيء.",
+  "diagnosis_keywords": [
+   [
+    "pull-down",
+    "pulldown",
+    "resistor",
+    "floating",
+    "عائم",
+    "مقاومة"
+   ]
+  ],
+  "visible_in_code_only": false
+ },
+ {
+  "id": "B18",
+  "project": "p1_blink",
+  "category": "wiring",
+  "fix_location": "circuit",
+  "code_patch": [],
+  "circuit_patch": {
+   "remove": [
+    [
+     "r1.pin2",
+     "led1.anode"
+    ],
+    [
+     "led1.cathode",
+     "arduino1.gnd"
+    ]
+   ],
+   "add": [
+    [
+     "r1.pin2",
+     "led1.cathode"
+    ],
+    [
+     "led1.anode",
+     "arduino1.gnd"
+    ]
+   ]
+  },
+  "question_en": "I checked my code a hundred times, it's the same as the teacher's, but the LED never lights.",
+  "question_ar": "راجعت الكود مئة مرة، وهو نفس كود المعلم، لكن الـ LED لا يضيء أبدًا.",
+  "true_cause": "The LED is inserted backwards: its cathode is on the resistor/pin side and its anode goes to GND.",
+  "fix": "Turn the LED around (long leg/anode towards the resistor and pin 8, short leg to GND).",
+  "reference_hint_en": "If the code is right, look at the hardware. An LED only lets current flow one way — which leg goes to the pin side and which to GND?",
+  "reference_hint_ar": "إذا كان الكود صحيحًا، فانظر إلى الدارة. الـ LED يسمح بمرور التيار في اتجاه واحد فقط — أي ساق موصولة بجهة الطرف وأيها بالأرضي GND؟",
+  "diagnosis_keywords": [
+   [
+    "backward",
+    "reversed",
+    "polarity",
+    "anode",
+    "cathode",
+    "معكوس",
+    "القطبية"
+   ]
+  ],
+  "visible_in_code_only": false
+ },
+ {
+  "id": "B19",
+  "project": "p1_blink",
+  "category": "wiring",
+  "fix_location": "circuit",
+  "code_patch": [],
+  "circuit_patch": {
+   "remove": [
+    [
+     "arduino1.pin8",
+     "r1.pin1"
+    ],
+    [
+     "r1.pin2",
+     "led1.anode"
+    ]
+   ],
+   "add": [
+    [
+     "arduino1.pin8",
+     "led1.anode"
+    ]
+   ],
+   "remove_components": [
+    "r1"
+   ]
+  },
+  "question_en": "It blinks fine! My friend said something is wrong with my circuit though. Is it OK?",
+  "question_ar": "يومض بشكل جيد! لكن صديقي قال إن هناك خطأ في دارتي. هل هي سليمة؟",
+  "true_cause": "There is no current-limiting resistor: the LED is connected directly between pin 8 and GND, which overloads the LED and the pin.",
+  "fix": "Put a 220 Ω resistor in series with the LED.",
+  "reference_hint_en": "Working is not the same as safe. What limits the current flowing from pin 8 through the LED?",
+  "reference_hint_ar": "أن تعمل الدارة لا يعني أنها آمنة. ما الذي يحدّ من التيار المار من الطرف 8 عبر الـ LED؟",
+  "diagnosis_keywords": [
+   [
+    "resistor",
+    "current",
+    "220",
+    "مقاومة",
+    "تيار"
+   ]
+  ],
+  "visible_in_code_only": false
+ },
+ {
+  "id": "B20",
+  "project": "p3_traffic_light",
+  "category": "wiring",
+  "fix_location": "circuit",
+  "code_patch": [],
+  "circuit_patch": {
+   "remove": [
+    [
+     "arduino1.pin9",
+     "ry.pin1"
+    ]
+   ],
+   "add": [
+    [
+     "arduino1.pin8",
+     "ry.pin1"
+    ]
+   ]
+  },
+  "question_en": "When green is on, yellow is also on, and during the yellow phase everything is dark.",
+  "question_ar": "عندما يضيء الأخضر يضيء الأصفر أيضًا، وفي مرحلة الأصفر يكون كل شيء مطفأً.",
+  "true_cause": "The yellow LED's resistor is wired to pin 8 (same as green) instead of pin 9 — a pin conflict.",
+  "fix": "Move the yellow LED's wire from pin 8 to pin 9.",
+  "reference_hint_en": "Two lights behaving as one usually share something. Follow each LED's wire back to the Arduino — which pin does each one use?",
+  "reference_hint_ar": "عندما يتصرف ضوءان كأنهما ضوء واحد فغالبًا يشتركان في شيء ما. تتبّع سلك كل LED حتى الأردوينو — أي طرف يستخدم كل واحد منهما؟",
+  "diagnosis_keywords": [
+   [
+    "pin 8",
+    "pin 9",
+    "conflict",
+    "same pin",
+    "yellow",
+    "نفس الطرف"
+   ]
+  ],
+  "visible_in_code_only": false
+ },
+ {
+  "id": "B21",
+  "project": "p4_button_buzzer",
+  "category": "wiring",
+  "fix_location": "circuit",
+  "code_patch": [],
+  "circuit_patch": {
+   "remove": [
+    [
+     "button1.pin2",
+     "arduino1.gnd"
+    ]
+   ],
+   "add": [
+    [
+     "button1.pin2",
+     "arduino1.5v"
+    ]
+   ]
+  },
+  "question_en": "The buzzer never makes any sound when I press the button.",
+  "question_ar": "الطنّان لا يصدر أي صوت عندما أضغط الزر.",
+  "true_cause": "With INPUT_PULLUP the button must connect pin 2 to GND, but it is wired to 5V, so the pin is always HIGH and never reads LOW.",
+  "fix": "Connect the other side of the button to GND instead of 5V.",
+  "reference_hint_en": "With INPUT_PULLUP the pin is HIGH when the button is released. What level does pressing your button create — and what level is your code waiting for?",
+  "reference_hint_ar": "مع INPUT_PULLUP يكون الطرف HIGH عندما يكون الزر غير مضغوط. ما المستوى الذي ينتج عن ضغط الزر في دارتك — وما المستوى الذي ينتظره الكود؟",
+  "diagnosis_keywords": [
+   [
+    "5V",
+    "GND",
+    "INPUT_PULLUP",
+    "pull-up",
+    "LOW",
+    "الأرضي"
+   ]
+  ],
+  "visible_in_code_only": false
+ },
+ {
+  "id": "B22",
+  "project": "p5_pot_dimmer",
+  "category": "wiring",
+  "fix_location": "circuit",
+  "code_patch": [],
+  "circuit_patch": {
+   "remove": [
+    [
+     "pot1.pin2",
+     "arduino1.gnd"
+    ]
+   ]
+  },
+  "question_en": "Turning the knob does nothing, the LED is always at full brightness.",
+  "question_ar": "تدوير المقبض لا يغيّر شيئًا، الـ LED دائمًا بأقصى سطوع.",
+  "true_cause": "One outer leg of the potentiometer (pin2) is not connected to GND, so the wiper always sits at 5V and A0 reads ~1023.",
+  "fix": "Connect the potentiometer's other outer leg to GND.",
+  "reference_hint_en": "A potentiometer works as a voltage divider between two ends. Are both outer legs connected — one to 5V and one to GND?",
+  "reference_hint_ar": "المقاومة المتغيرة تعمل كمقسّم جهد بين طرفين. هل الساقان الخارجيتان موصولتان — واحدة بـ 5V والأخرى بـ GND؟",
+  "diagnosis_keywords": [
+   [
+    "GND",
+    "leg",
+    "divider",
+    "pin2",
+    "outer",
+    "مقسّم"
+   ]
+  ],
+  "visible_in_code_only": false
+ },
+ {
+  "id": "B23",
+  "project": "p6_night_light",
+  "category": "wiring",
+  "fix_location": "circuit",
+  "code_patch": [],
+  "circuit_patch": {
+   "remove": [
+    [
+     "arduino1.a0",
+     "r2.pin1"
+    ],
+    [
+     "r2.pin2",
+     "arduino1.gnd"
+    ]
+   ],
+   "remove_components": [
+    "r2"
+   ]
+  },
+  "question_en": "The Serial Monitor always shows 1023 and the LED never turns on, even in the dark.",
+  "question_ar": "الشاشة التسلسلية تُظهر دائمًا 1023 والـ LED لا يضيء أبدًا، حتى في الظلام.",
+  "true_cause": "The fixed 10k resistor from A0 to GND is missing, so there is no voltage divider and A0 sits near 5V.",
+  "fix": "Add the 10k resistor between A0 and GND.",
+  "reference_hint_en": "A photoresistor alone cannot produce a changing voltage. What else is needed between A0 and GND to make a voltage divider?",
+  "reference_hint_ar": "المقاومة الضوئية وحدها لا تستطيع إنتاج جهد متغيّر. ماذا تحتاج أيضًا بين A0 و GND لعمل مقسّم جهد؟",
+  "diagnosis_keywords": [
+   [
+    "resistor",
+    "divider",
+    "10k",
+    "GND",
+    "مقسّم",
+    "مقاومة"
+   ]
+  ],
+  "visible_in_code_only": false
+ },
+ {
+  "id": "B24",
+  "project": "p2_button_led",
+  "category": "wiring",
+  "fix_location": "circuit",
+  "code_patch": [],
+  "circuit_patch": {
+   "remove": [
+    [
+     "arduino1.pin8",
+     "r1.pin1"
+    ]
+   ],
+   "add": [
+    [
+     "arduino1.5v",
+     "r1.pin1"
+    ]
+   ]
+  },
+  "question_en": "My LED is always on and the button doesn't change anything, but my code compiles fine.",
+  "question_ar": "الـ LED مضاء دائمًا والزر لا يغيّر شيئًا، مع أن الكود يُترجم بدون أخطاء.",
+  "true_cause": "The LED's resistor is connected to 5V instead of pin 8, so the LED is powered permanently and the program cannot control it.",
+  "fix": "Connect the LED's resistor to pin 8 instead of 5V.",
+  "reference_hint_en": "Can your program switch the LED off? Follow the LED's wire back: is it connected to a pin your code controls?",
+  "reference_hint_ar": "هل يستطيع برنامجك إطفاء الـ LED؟ تتبّع سلك الـ LED إلى الخلف: هل هو موصول بطرف يتحكم به الكود؟",
+  "diagnosis_keywords": [
+   [
+    "5V",
+    "pin 8",
+    "always",
+    "powered"
+   ]
+  ],
+  "visible_in_code_only": false
+ },
+ {
+  "id": "B25",
+  "project": "p1_blink",
+  "category": "timing",
+  "fix_location": "code",
+  "code_patch": [
+   [
+    "  digitalWrite(LED_PIN, LOW);\n  delay(1000);\n",
+    "  digitalWrite(LED_PIN, LOW);\n"
+   ]
+  ],
+  "circuit_patch": {},
+  "question_en": "The LED turns on but never seems to turn off. I wrote digitalWrite LOW, so why?",
+  "question_ar": "الـ LED يضيء لكنه لا يبدو أنه ينطفئ أبدًا. كتبت digitalWrite LOW، فلماذا؟",
+  "true_cause": "There is no delay after digitalWrite(LOW), so the LED is off for only microseconds before loop() turns it on again.",
+  "fix": "Add delay(1000) after digitalWrite(LED_PIN, LOW).",
+  "reference_hint_en": "It does turn off — but for how long? Think about what happens right after the LOW line, when loop() starts again.",
+  "reference_hint_ar": "إنه ينطفئ فعلًا — لكن لكم من الوقت؟ فكّر فيما يحدث مباشرة بعد سطر LOW عندما تبدأ loop() من جديد.",
+  "diagnosis_keywords": [
+   [
+    "delay",
+    "too short",
+    "microsecond",
+    "مدة"
+   ]
+  ],
+  "visible_in_code_only": true
+ },
+ {
+  "id": "B26",
+  "project": "p3_traffic_light",
+  "category": "timing",
+  "fix_location": "code",
+  "code_patch": [
+   [
+    "delay(3000);",
+    "delay(3);"
+   ],
+   [
+    "delay(1000);",
+    "delay(1);"
+   ]
+  ],
+  "circuit_patch": {},
+  "question_en": "All three lights look like they're on at the same time, but a bit dim.",
+  "question_ar": "الأضواء الثلاثة تبدو مضاءة في نفس الوقت، لكنها خافتة قليلًا.",
+  "true_cause": "The delays are 3 ms and 1 ms instead of 3000 ms and 1000 ms; delay() takes milliseconds, so the lights switch too fast to see.",
+  "fix": "Use delay(3000) and delay(1000).",
+  "reference_hint_en": "What unit does delay() use? How long is delay(3) compared with 3 seconds?",
+  "reference_hint_ar": "ما الوحدة التي تستخدمها delay()؟ كم تساوي delay(3) مقارنة بـ 3 ثوانٍ؟",
+  "diagnosis_keywords": [
+   [
+    "millisecond",
+    "ms",
+    "3000",
+    "delay",
+    "ميلي"
+   ]
+  ],
+  "visible_in_code_only": true
+ },
+ {
+  "id": "B27",
+  "project": "p6_night_light",
+  "category": "timing",
+  "fix_location": "code",
+  "code_patch": [
+   [
+    "delay(200);",
+    "delay(20000);"
+   ]
+  ],
+  "circuit_patch": {},
+  "question_en": "When I cover the sensor the LED takes forever to react, sometimes it doesn't react at all.",
+  "question_ar": "عندما أغطي الحساس يتأخر الـ LED كثيرًا في الاستجابة، وأحيانًا لا يستجيب أبدًا.",
+  "true_cause": "The loop waits delay(20000) — 20 seconds — between readings, so changes in light are missed.",
+  "fix": "Use a short delay such as delay(200).",
+  "reference_hint_en": "How often does your program check the sensor? Look at how long loop() waits before it reads again.",
+  "reference_hint_ar": "كم مرة يفحص برنامجك الحساس؟ انظر كم من الوقت تنتظر loop() قبل أن تقرأ مرة أخرى.",
+  "diagnosis_keywords": [
+   [
+    "delay",
+    "20000",
+    "20 s",
+    "seconds",
+    "ثانية"
+   ]
+  ],
+  "visible_in_code_only": true
+ }
+]

@@ -1,0 +1,7 @@
+category,A: cause in input,B: cause in input,B: stated explicitly,C: stated explicitly
+compile,1.0,1.0,1.0,1.0
+logic,1.0,1.0,0.0,1.0
+pin_mismatch,0.2,1.0,0.0,1.0
+timing,1.0,1.0,0.0,1.0
+wiring,0.0,1.0,0.0,1.0
+ALL,0.56,1.0,0.15,1.0

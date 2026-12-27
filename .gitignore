@@ -1,0 +1,36 @@
+# --- Secrets: never commit API keys ---
+.env
+.env.*
+!.env.example
+*_key.txt
+*.key
+
+# --- Private or work-in-progress documents ---
+# The proposal's title page has a student ID. Remove this line to include it.
+Proposal*.doc
+Proposal*.docx
+~$*
+
+# Links blinded rating items to conditions; keep it from the human raters
+results/annotation_key_DO_NOT_SHARE.csv
+
+# --- Large or regenerable files ---
+adapters/
+*.safetensors
+*.gguf
+*.zip
+results/generations_smoke.jsonl
+.code_from_zip
+
+# --- Python, Jupyter, editors, OS ---
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
+desktop.ini

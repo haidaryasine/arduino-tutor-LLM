@@ -1,0 +1,35 @@
+{
+ "id": "p4_button_buzzer",
+ "title": "Push-button buzzer",
+ "level": 2,
+ "task_en": "Play a 262 Hz tone on the buzzer while the button is pressed and stop when it is released. The button uses the internal pull-up (INPUT_PULLUP) and connects the pin to GND.",
+ "task_ar": "شغّل نغمة بتردد 262 هرتز على الطنّان (buzzer) طالما الزر مضغوط، وأوقفها عند تركه. الزر يستخدم مقاومة السحب الداخلية (INPUT_PULLUP) ويوصل الطرف إلى GND.",
+ "concepts": [
+  "digital input",
+  "INPUT_PULLUP",
+  "conditions",
+  "sound output"
+ ],
+ "scenario": {
+  "duration_ms": 6000,
+  "buttons": {
+   "button1": [
+    [
+     1000,
+     2500
+    ],
+    [
+     4000,
+     4500
+    ]
+   ]
+  }
+ },
+ "tests": [
+  {
+   "type": "tone_follow",
+   "buzzer": "buzzer1",
+   "button": "button1"
+  }
+ ]
+}
